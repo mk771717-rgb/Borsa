@@ -128,7 +128,7 @@
           </div>
         </div>
 
-        <!-- News Weight Control (Default 20% so news doesn't override downtrends) -->
+        <!-- News Weight Control -->
         <div class="glass-sub rounded-2xl p-3.5 lg:w-72 space-y-2">
           <div class="flex items-center justify-between text-xs">
             <span class="text-slate-300 font-semibold">وزن الأخبار في القرار</span>
@@ -258,16 +258,23 @@
         const afterPipe = title.split("|")[1]?.trim() || "";
         if (afterPipe.length < 8) return false;
       }
-      const rawCode = (stock.symbol || "").replace(".CA", "").toLowerCase();
-      const nameParts = (stock.name || "")
-        .replace(/\(.*?\)/g, " ")
-        .split(/[\s/]+/)
-        .filter(w => w.length >= 3);
 
       const tLower = title.toLowerCase();
+      const rawCode = (stock.symbol || "").replace(".CA", "").trim().toLowerCase();
       const hasCode = rawCode && new RegExp(`(?<![a-z0-9])${rawCode}(?![a-z0-9])`, "i").test(tLower);
-      const hasNamePart = nameParts.some(part => tLower.includes(part.toLowerCase()));
-      return Boolean(hasCode || hasNamePart);
+
+      const cleanName = (stock.name || "").replace(/\(.*?\)/g, " ").trim();
+      const hasFullOrCoreName = cleanName.length >= 3 && tLower.includes(cleanName.toLowerCase());
+
+      const genericWords = new Set(["شركة", "مجموعة", "القابضة", "للتنمية", "والصناعات", "العامة", "المصرية", "للاستثمار"]);
+      const nameTokens = cleanName
+        .split(/[\s/]+/)
+        .map(w => w.trim().toLowerCase())
+        .filter(w => w.length >= 3 && !genericWords.has(w));
+
+      const hasDistinctNameToken = nameTokens.some(token => tLower.includes(token));
+
+      return Boolean(hasCode || hasFullOrCoreName || hasDistinctNameToken);
     }
 
     function sanitizeValidStocks(list) {
@@ -309,7 +316,6 @@
       }, 2600);
     }
 
-    // Prevents recommending a "strong buy" when price is dropping or below SMA20
     function evaluateStock(stock, newsWeightPct) {
       const rsi = Number(stock.rsi ?? 50);
       const price = Number(stock.price ?? 0);
@@ -341,7 +347,6 @@
       const wNews = hasSpecificNews ? (newsWeightPct / 100) : 0;
       let combined = (techNorm * (1 - wNews)) + (newsNorm * wNews);
 
-      // Cap score if stock is falling or below SMA20 so news alone cannot force a strong buy
       if (belowSma20 || sharpDrop) {
         combined = Math.min(combined, 0.14);
       } else if (mildDrop) {
