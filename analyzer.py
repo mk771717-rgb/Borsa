@@ -107,10 +107,7 @@ def calculate_rsi(series: pd.Series, period: int = 14) -> float:
 
 
 def fetch_batch_technicals(symbols: list[str]) -> dict[str, dict]:
-    results = {
-        sym: {"price": 0.0, "change_pct": 0.0, "rsi": 50.0, "sma20": 0.0, "sma50": 0.0}
-        for sym in symbols
-    }
+    results = {}
     if not symbols:
         return results
 
@@ -144,6 +141,9 @@ def fetch_batch_technicals(symbols: list[str]) -> dict[str, dict]:
                     continue
 
                 last_price = float(close.iloc[-1])
+                if last_price <= 0:
+                    continue
+
                 prev_price = float(close.iloc[-2]) if len(close) > 1 else last_price
                 change_pct = ((last_price - prev_price) / prev_price * 100) if prev_price else 0.0
                 sma20 = float(close.rolling(20).mean().iloc[-1]) if len(close) >= 20 else float(close.mean())
@@ -211,11 +211,12 @@ def score_headline(text: str) -> int:
     return max(-2, min(2, score))
 
 
+# Only match news directly relevant to the stock; never force a generic market headline onto unrelated stocks
 def match_news_for_stock(stock: dict, articles: list[dict]) -> tuple[int, str, str]:
     keywords = [k.lower() for k in stock.get("keywords", [])]
     matched_titles = []
     total_score = 0
-    source_name = "السوق المحلي"
+    source_name = ""
 
     for art in articles:
         title_lower = art["title"].lower()
@@ -223,19 +224,14 @@ def match_news_for_stock(stock: dict, articles: list[dict]) -> tuple[int, str, s
             s = score_headline(art["title"])
             total_score += s
             matched_titles.append(art["title"])
-            source_name = art.get("source") or source_name
+            if not source_name:
+                source_name = art.get("source") or ""
 
     if matched_titles:
         clamped = max(-2, min(2, total_score))
         return clamped, matched_titles[0], source_name
 
-    if articles:
-        general_scores = [score_headline(a["title"]) for a in articles[:10]]
-        avg_s = sum(general_scores)
-        general_score = 1 if avg_s >= 2 else (-1 if avg_s <= -2 else 0)
-        return general_score, articles[0]["title"], articles[0].get("source") or "أخبار السوق"
-
-    return 0, "لا توجد أخبار حديثة متاحة حالياً.", "السوق المحلي"
+    return 0, "", ""
 
 
 def main():
@@ -245,7 +241,10 @@ def main():
 
     stocks_output = []
     for s in STOCKS:
-        tech = technicals_map.get(s["symbol"], {"price": 0.0, "change_pct": 0.0, "rsi": 50.0, "sma20": 0.0, "sma50": 0.0})
+        tech = technicals_map.get(s["symbol"])
+        if not tech or tech.get("price", 0) <= 0:
+            continue
+
         news_score, latest_news, news_source = match_news_for_stock(s, articles)
         stocks_output.append({
             "symbol": s["symbol"],
@@ -271,7 +270,7 @@ def main():
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"Generated data.json with {len(stocks_output)} stocks and {len(articles)} news items.")
+    print(f"Generated data.json with {len(stocks_output)} active stocks and {len(articles)} news items.")
 
 
 if __name__ == "__main__":
