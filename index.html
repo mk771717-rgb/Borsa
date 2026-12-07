@@ -248,33 +248,50 @@
       return s;
     }
 
+    // Rejects stub/empty titles like "مباشر | اي فاينانس" that lack an actual news statement
     function isCleanValidNews(stock) {
       const title = (stock.latest_news || "").trim();
       if (!title) return false;
-      if (/^(مباشر\s*\|)\s*$/.test(title) || /^مباشر\s*\|\s*[^ا-يa-zA-Z0-9]*$/.test(title)) {
-        return false;
-      }
-      if (title.startsWith("مباشر |")) {
+      if (/^مباشر\s*\|/.test(title)) {
         const afterPipe = title.split("|")[1]?.trim() || "";
-        if (afterPipe.length < 8) return false;
+        if (afterPipe.length < 18) return false;
       }
 
       const tLower = title.toLowerCase();
       const rawCode = (stock.symbol || "").replace(".CA", "").trim().toLowerCase();
-      const hasCode = rawCode && new RegExp(`(?<![a-z0-9])${rawCode}(?![a-z0-9])`, "i").test(tLower);
-
       const cleanName = (stock.name || "").replace(/\(.*?\)/g, " ").trim();
-      const hasFullOrCoreName = cleanName.length >= 3 && tLower.includes(cleanName.toLowerCase());
 
-      const genericWords = new Set(["شركة", "مجموعة", "القابضة", "للتنمية", "والصناعات", "العامة", "المصرية", "للاستثمار"]);
+      const genericWords = new Set(["شركة", "مجموعة", "القابضة", "للتنمية", "والصناعات", "العامة", "المصرية", "للاستثمار", "والكيماوية", "الرقمية"]);
       const nameTokens = cleanName
         .split(/[\s/]+/)
         .map(w => w.trim().toLowerCase())
         .filter(w => w.length >= 3 && !genericWords.has(w));
 
-      const hasDistinctNameToken = nameTokens.some(token => tLower.includes(token));
+      const matched = [];
+      if (rawCode && new RegExp(`(?<![a-z0-9])${rawCode}(?![a-z0-9])`, "i").test(tLower)) {
+        matched.push(rawCode);
+      }
+      if (cleanName.length >= 3 && tLower.includes(cleanName.toLowerCase())) {
+        matched.push(cleanName.toLowerCase());
+      }
+      for (const tok of nameTokens) {
+        if (tLower.includes(tok)) matched.push(tok);
+      }
 
-      return Boolean(hasCode || hasFullOrCoreName || hasDistinctNameToken);
+      if (!matched.length) return false;
+
+      let leftover = tLower;
+      for (const m of matched.sort((a, b) => b.length - a.length)) {
+        leftover = leftover.split(m).join(" ");
+      }
+      const leftoverClean = leftover.replace(/[\s|\-–—:،().مباشر]+/g, "");
+      const leftoverWords = leftover
+        .replace(/[|\-–—:،().مباشر]+/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(w => w.length >= 2);
+
+      return leftoverClean.length >= 12 && leftoverWords.length >= 2;
     }
 
     function sanitizeValidStocks(list) {
