@@ -84,7 +84,7 @@
             <span>مستشار البورصة المصرية وثاندر</span>
           </h1>
           <p class="text-xs sm:text-sm text-slate-300/90">
-            تحليل فني ذكي + نبض أخبار السوق المحلي + توزيع أوتوماتيكي للميزانية
+            تحليل فني ذكي + نبض أخبار السوق المحلي + توزيع الميزانية على كل الأسهم المتاحة
           </p>
         </div>
 
@@ -119,7 +119,7 @@
             <label for="budgetInput" class="text-sm sm:text-base font-extrabold text-white">
               💰 إجمالي الميزانية (جنيه مصري)
             </label>
-            <span class="text-[11px] text-emerald-300 font-bold">تنويع تلقائي حسب الميزانية</span>
+            <span class="text-[11px] text-emerald-300 font-bold">توزيع على جميع الأسهم المؤهلة</span>
           </div>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <input
@@ -127,7 +127,7 @@
               type="number"
               min="100"
               step="100"
-              value="3000"
+              value="25000"
               class="flex-1 glass-sub focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 rounded-2xl px-4 py-3 text-base font-extrabold text-white outline-none tabular-nums transition"
             />
             <button
@@ -162,12 +162,15 @@
       <div id="autoPlanCards" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
-    <!-- Market Radar -->
+    <!-- Market Radar (All Stocks) -->
     <section class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-lg font-black text-white">🎯 رادار الأسهم والإشارات</h2>
-          <p class="text-xs text-slate-400">دمج RSI والمتوسطات المتحركة مع اتجاه أخبار السوق</p>
+          <div class="flex items-center gap-2">
+            <h2 class="text-base sm:text-lg font-black text-white">🎯 رادار الأسهم والإشارات</h2>
+            <span id="totalStocksCount" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 tabular-nums">0 سهم</span>
+          </div>
+          <p class="text-xs text-slate-400">عرض جميع الشركات المسجلة في التطبيق مع دمج RSI والمتوسطات والأخبار</p>
         </div>
         <div class="flex flex-wrap gap-1.5">
           <button data-filter="ALL" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 cursor-pointer">الكل</button>
@@ -316,45 +319,30 @@
       return { label: "أخبار محايدة", cls: "text-slate-300 bg-slate-800/80 border-slate-600/40" };
     }
 
+    // Allocates budget across ALL eligible stocks in stocksData (no artificial cap)
     function renderAutoPlan() {
       const budget = Math.max(100, Number(document.getElementById("budgetInput").value || 0));
       const newsWeight = Number(document.getElementById("newsWeightRange").value || 30);
       document.getElementById("newsWeightLabel").textContent =
         newsWeight === 0 ? "فني (0%)" : `مدمج (${newsWeight}%)`;
 
-      // Desired target count scales smoothly with budget while encouraging diversification even on smaller budgets
-      let desiredCount = 2;
-      if (budget >= 100000) desiredCount = 6;
-      else if (budget >= 50000) desiredCount = 5;
-      else if (budget >= 20000) desiredCount = 4;
-      else if (budget >= 5000) desiredCount = 3;
-      else desiredCount = 2;
-
-      const candidates = stocksData
+      const eligible = stocksData
         .map(s => ({ ...s, priceNum: Number(s.price ?? 0), eval: evaluateStock(s, newsWeight) }))
         .filter(s => s.priceNum > 0 && s.eval.actionType !== "SELL")
         .sort((a, b) => b.eval.combined - a.eval.combined);
 
-      const pool = candidates.length ? candidates : stocksData.filter(s => Number(s.price ?? 0) > 0).map(s => ({
-        ...s,
-        priceNum: Number(s.price ?? 0),
-        eval: evaluateStock(s, newsWeight)
-      }));
+      const selected = eligible.length
+        ? eligible
+        : stocksData.filter(s => Number(s.price ?? 0) > 0).map(s => ({
+            ...s,
+            priceNum: Number(s.price ?? 0),
+            eval: evaluateStock(s, newsWeight)
+          }));
 
       const cashReserveRatio = budget >= 15000 ? 0.10 : 0.05;
       const investableBudget = budget * (1 - cashReserveRatio);
 
-      // Pick up to desiredCount companies, prioritizing affordable shares so small budgets split across 2+ stocks when possible
-      const cheapestPrice = pool.length ? Math.min(...pool.map(x => x.priceNum)) : 0;
-      const maxAffordableCount = cheapestPrice > 0
-        ? Math.max(1, Math.min(pool.length, Math.floor(investableBudget / cheapestPrice)))
-        : Math.min(pool.length, desiredCount);
-
-      const targetCount = Math.min(desiredCount, maxAffordableCount);
-      const selected = pool.slice(0, Math.max(1, targetCount));
-
-      // Score weights so every selected company gets a fair share + bonus for stronger signal
-      const rawWeights = selected.map(item => Math.max(0.35, item.eval.combined + 0.75));
+      const rawWeights = selected.map(item => Math.max(0.3, item.eval.combined + 0.75));
       const weightSum = rawWeights.reduce((a, b) => a + b, 0) || 1;
 
       let allocatedSum = 0;
@@ -373,8 +361,8 @@
 
       document.getElementById("autoPlanSummary").innerHTML = `
         <div class="glass-sub rounded-2xl p-3.5">
-          <div class="text-slate-400">عدد الشركات المختار</div>
-          <div class="text-base sm:text-lg font-black text-white mt-0.5 tabular-nums">${planItems.length} ${planItems.length === 1 ? "شركة" : "شركات"}</div>
+          <div class="text-slate-400">الشركات الموزع عليها</div>
+          <div class="text-base sm:text-lg font-black text-white mt-0.5 tabular-nums">${planItems.length} شركة</div>
         </div>
         <div class="glass-sub rounded-2xl p-3.5">
           <div class="text-slate-400">المخصص للتنفيذ</div>
@@ -421,21 +409,23 @@
               </div>
             `;
           }).join("")
-        : `<p class="text-xs text-amber-300 col-span-2">لا توجد فرص شراء واضحة حالياً حسب الإعدادات الحالية.</p>`;
+        : `<p class="text-xs text-amber-300 col-span-2">لا توجد أسهم متاحة للتوزيع حالياً.</p>`;
     }
 
     function renderStocksGrid() {
       const newsWeight = Number(document.getElementById("newsWeightRange").value || 30);
       const grid = document.getElementById("stocksGrid");
+      const countEl = document.getElementById("totalStocksCount");
 
-      const filtered = stocksData
-        .map(s => ({ ...s, eval: evaluateStock(s, newsWeight) }))
-        .filter(s => {
-          if (currentFilter === "BUY") return s.eval.actionType === "BUY";
-          if (currentFilter === "SELL") return s.eval.actionType === "SELL";
-          if (currentFilter === "NEWS_POS") return s.eval.clampedNews > 0;
-          return true;
-        });
+      const evaluated = stocksData.map(s => ({ ...s, eval: evaluateStock(s, newsWeight) }));
+      const filtered = evaluated.filter(s => {
+        if (currentFilter === "BUY") return s.eval.actionType === "BUY";
+        if (currentFilter === "SELL") return s.eval.actionType === "SELL";
+        if (currentFilter === "NEWS_POS") return s.eval.clampedNews > 0;
+        return true;
+      });
+
+      countEl.textContent = `${filtered.length} من ${evaluated.length} شركة`;
 
       grid.innerHTML = filtered.map(s => {
         const chg = Number(s.change_pct ?? 0);
@@ -473,7 +463,7 @@
       const list = document.getElementById("marketNewsList");
       const badge = document.getElementById("marketNewsBadge");
 
-      const newsItems = stocksData.filter(s => s.latest_news).slice(0, 4);
+      const newsItems = stocksData.filter(s => s.latest_news);
       const posCount = stocksData.filter(s => Number(s.news_score ?? 0) > 0).length;
       const negCount = stocksData.filter(s => Number(s.news_score ?? 0) < 0).length;
 
@@ -485,7 +475,7 @@
       }
 
       box.classList.remove("hidden");
-      list.innerHTML = newsItems.map(item => {
+      list.innerHTML = newsItems.slice(0, 6).map(item => {
         const score = Number(item.news_score ?? 0);
         const icon = score > 0 ? "🟢" : score < 0 ? "🔴" : "🔵";
         return `<div class="flex items-start gap-2 bg-slate-900/60 rounded-xl p-2 border border-white/5"><span>${icon}</span><span><strong class="text-white">${item.name}:</strong> ${item.latest_news}</span></div>`;
@@ -494,7 +484,7 @@
 
     function renderPortfolio() {
       const select = document.getElementById("pfSymbol");
-      if (!select.options.length && stocksData.length) {
+      if (stocksData.length) {
         select.innerHTML = stocksData.map(s => `<option value="${s.symbol}">${s.name} (${s.symbol})</option>`).join("");
       }
 
@@ -592,7 +582,7 @@
 
     document.getElementById("recalcBtn").addEventListener("click", () => {
       renderAutoPlan();
-      showToast("تم تحديث التشكيلة حسب الميزانية");
+      showToast("تم تحديث التشكيلة على كل الأسهم المتاحة");
     });
 
     document.getElementById("budgetInput").addEventListener("input", renderAutoPlan);
