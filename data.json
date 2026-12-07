@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07 13:57",
+  "updated_at": "2026-12-07 14:04",
   "market": "EGX",
   "stocks": [
     {
@@ -125,8 +125,8 @@
       "sma20": 24.61,
       "sma50": 23.75,
       "news_score": 0,
-      "latest_news": "مباشر | اي فاينانس (EFIH)",
-      "news_source": "Mubasher"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "BTFH.CA",
@@ -335,8 +335,8 @@
       "sma20": 74.24,
       "sma50": 82.01,
       "news_score": 0,
-      "latest_news": "مباشر | ابوقير للاسمدة (ABUK)",
-      "news_source": "Mubasher"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "MFPC.CA",
@@ -419,8 +419,8 @@
       "sma20": 135.97,
       "sma50": 135.62,
       "news_score": 0,
-      "latest_news": "مباشر | المصرية للاتصالات (ETEL)",
-      "news_source": "Mubasher"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "SWDY.CA",
