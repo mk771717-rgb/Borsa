@@ -84,7 +84,7 @@
             <span>مستشار البورصة المصرية وثاندر</span>
           </h1>
           <p class="text-xs sm:text-sm text-slate-300/90">
-            تحليل فني + أخبار خاصة بكل سهم + ترشيح أفضل 6 إلى 8 أسهم بفروق أوزان واضحة
+            توزيع ذكي للميزانية + تحليل فني + أخبار خاصة بأسهمها
           </p>
         </div>
 
@@ -92,26 +92,14 @@
           <span id="dataModeBadge" class="text-xs font-bold px-3.5 py-1.5 rounded-xl border border-amber-400/35 bg-amber-500/10 text-amber-200">
             جاري الاتصال...
           </span>
-          <span id="marketNewsBadge" class="text-xs font-bold px-3.5 py-1.5 rounded-xl border border-sky-400/35 bg-sky-500/10 text-sky-200">
-            أخبار خاصة: --
+          <span id="priceTimeBadge" class="text-xs font-bold px-3.5 py-1.5 rounded-xl border border-sky-400/35 bg-sky-500/10 text-sky-200 tabular-nums">
+            🕒 التوقيت: --
           </span>
         </div>
-      </div>
-
-      <!-- Specific Stock News Box (Only shows stocks that actually have a matched headline) -->
-      <div id="marketNewsBox" class="relative mt-4 glass-sub rounded-2xl p-3.5 hidden">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-extrabold text-sky-300 flex items-center gap-1.5">
-            <span>📰</span>
-            <span>أخبار خاصة بأسهم محددة</span>
-          </span>
-          <span id="lastUpdateText" class="text-[11px] text-slate-400 tabular-nums"></span>
-        </div>
-        <div id="marketNewsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-200"></div>
       </div>
     </header>
 
-    <!-- Budget & Smart Allocation -->
+    <!-- Budget & Smart Allocation (First on Mobile) -->
     <section class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="flex-1 space-y-2">
@@ -162,6 +150,20 @@
       <div id="autoPlanCards" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
+    <!-- Specific Stock News Box (Placed below Allocation) -->
+    <section id="marketNewsSection" class="glass-card rounded-3xl p-4 sm:p-6 space-y-3 hidden">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+          <span>📰</span>
+          <span>أخبار خاصة بأسهم محددة</span>
+        </h2>
+        <span id="marketNewsBadge" class="text-xs font-bold px-3 py-1 rounded-xl border border-sky-400/35 bg-sky-500/10 text-sky-200 tabular-nums">
+          --
+        </span>
+      </div>
+      <div id="marketNewsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200"></div>
+    </section>
+
     <!-- Market Radar -->
     <section class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -170,7 +172,7 @@
             <h2 class="text-base sm:text-lg font-black text-white">🎯 رادار الأسهم النشطة</h2>
             <span id="totalStocksCount" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 tabular-nums">0 سهم</span>
           </div>
-          <p class="text-xs text-slate-400">يتم عرض الأسهم ذات التسعير الفعلي فقط (استبعاد أي سعر صفري)</p>
+          <p class="text-xs text-slate-400">الأسعار مع توقيت التحديث/الجلسة، واستبعاد أي سعر صفري</p>
         </div>
         <div class="flex flex-wrap gap-1.5">
           <button data-filter="ALL" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 cursor-pointer">الكل</button>
@@ -222,22 +224,54 @@
 
   <script>
     const FALLBACK_STOCKS = [
-      { symbol: "COMI.CA", name: "البنك التجاري الدولي (CIB)", price: 88.5, change_pct: 1.4, rsi: 39, sma20: 87.0, sma50: 85.2, news_score: 1, latest_news: "ارتفاع صافي أرباح البنك التجاري الدولي بدعم نمو الائتمان" },
-      { symbol: "TMGH.CA", name: "مجموعة طلعت مصطفى القابضة", price: 64.2, change_pct: 2.1, rsi: 44, sma20: 62.5, sma50: 60.0, news_score: 1, latest_news: "مبيعات عقارية قوية وتسليمات جديدة في مشروعات شرق القاهرة" },
-      { symbol: "FWRY.CA", name: "فوري للمدفوعات الرقمية", price: 9.45, change_pct: -0.8, rsi: 34, sma20: 9.7, sma50: 9.9, news_score: 0, latest_news: "" },
-      { symbol: "HRHO.CA", name: "إي إف جي القابضة (EFG)", price: 24.8, change_pct: 0.6, rsi: 51, sma20: 24.2, sma50: 23.5, news_score: 0, latest_news: "" },
-      { symbol: "SWDY.CA", name: "السويدي إليكتريك", price: 82.0, change_pct: -1.5, rsi: 68, sma20: 79.0, sma50: 74.0, news_score: -1, latest_news: "" },
-      { symbol: "EAST.CA", name: "إيسترن كومباني", price: 31.5, change_pct: 0.9, rsi: 46, sma20: 31.0, sma50: 30.2, news_score: 0, latest_news: "" },
-      { symbol: "ABUK.CA", name: "أبو قير للأسمدة والصناعات الكيماوية", price: 54.0, change_pct: 1.8, rsi: 41, sma20: 52.8, sma50: 51.0, news_score: 0, latest_news: "" },
-      { symbol: "ETEL.CA", name: "المصرية للاتصالات (WE)", price: 36.2, change_pct: 0.3, rsi: 55, sma20: 35.8, sma50: 35.0, news_score: 0, latest_news: "" }
+      { symbol: "COMI.CA", name: "البنك التجاري الدولي (CIB)", price: 88.5, change_pct: 1.4, price_time: "2026-12-07 13:30", rsi: 39, sma20: 87.0, sma50: 85.2, news_score: 1, latest_news: "ارتفاع صافي أرباح البنك التجاري الدولي بدعم نمو الائتمان" },
+      { symbol: "TMGH.CA", name: "مجموعة طلعت مصطفى القابضة", price: 64.2, change_pct: 2.1, price_time: "2026-12-07 13:30", rsi: 44, sma20: 62.5, sma50: 60.0, news_score: 1, latest_news: "مبيعات عقارية قوية وتسليمات جديدة في مشروعات شرق القاهرة" },
+      { symbol: "FWRY.CA", name: "فوري للمدفوعات الرقمية", price: 9.45, change_pct: -0.8, price_time: "2026-12-07 13:30", rsi: 34, sma20: 9.7, sma50: 9.9, news_score: 0, latest_news: "" },
+      { symbol: "HRHO.CA", name: "إي إف جي القابضة (EFG)", price: 24.8, change_pct: 0.6, price_time: "2026-12-07 13:30", rsi: 51, sma20: 24.2, sma50: 23.5, news_score: 0, latest_news: "" },
+      { symbol: "SWDY.CA", name: "السويدي إليكتريك", price: 82.0, change_pct: -1.5, price_time: "2026-12-07 13:30", rsi: 68, sma20: 79.0, sma50: 74.0, news_score: -1, latest_news: "" },
+      { symbol: "EAST.CA", name: "إيسترن كومباني", price: 31.5, change_pct: 0.9, price_time: "2026-12-07 13:30", rsi: 46, sma20: 31.0, sma50: 30.2, news_score: 0, latest_news: "" },
+      { symbol: "ABUK.CA", name: "أبو قير للأسمدة والصناعات الكيماوية", price: 54.0, change_pct: 1.8, price_time: "2026-12-07 13:30", rsi: 41, sma20: 52.8, sma50: 51.0, news_score: 0, latest_news: "" },
+      { symbol: "ETEL.CA", name: "المصرية للاتصالات (WE)", price: 36.2, change_pct: 0.3, price_time: "2026-12-07 13:30", rsi: 55, sma20: 35.8, sma50: 35.0, news_score: 0, latest_news: "" }
     ];
 
     let stocksData = [];
     let currentFilter = "ALL";
     let portfolio = JSON.parse(localStorage.getItem("borsa_portfolio_v1") || "[]");
+    let globalUpdatedAt = "";
+
+    function isCleanValidNews(stock) {
+      const title = (stock.latest_news || "").trim();
+      if (!title) return false;
+      if (/^(مباشر\s*\|)\s*$/.test(title) || /^مباشر\s*\|\s*[^ا-يa-zA-Z0-9]*$/.test(title)) {
+        return false;
+      }
+      if (title.startsWith("مباشر |")) {
+        const afterPipe = title.split("|")[1]?.trim() || "";
+        if (afterPipe.length < 8) return false;
+      }
+      const rawCode = (stock.symbol || "").replace(".CA", "").toLowerCase();
+      const nameParts = (stock.name || "")
+        .replace(/\(.*?\)/g, " ")
+        .split(/[\s/]+/)
+        .filter(w => w.length >= 3);
+
+      const tLower = title.toLowerCase();
+      const hasCode = rawCode && new RegExp(`(?<![a-z0-9])${rawCode}(?![a-z0-9])`, "i").test(tLower);
+      const hasNamePart = nameParts.some(part => tLower.includes(part.toLowerCase()));
+      return Boolean(hasCode || hasNamePart);
+    }
 
     function sanitizeValidStocks(list) {
-      return (Array.isArray(list) ? list : []).filter(s => Number(s.price ?? 0) > 0);
+      return (Array.isArray(list) ? list : [])
+        .filter(s => Number(s.price ?? 0) > 0)
+        .map(s => {
+          const validNews = isCleanValidNews(s);
+          return {
+            ...s,
+            latest_news: validNews ? s.latest_news.trim() : "",
+            news_score: validNews ? Number(s.news_score ?? 0) : 0
+          };
+        });
     }
 
     function showToast(msg, type = "success") {
@@ -289,7 +323,6 @@
       const wNews = hasSpecificNews ? (newsWeightPct / 100) : 0;
       const combined = (techNorm * (1 - wNews)) + (newsNorm * wNews);
 
-      // Differentiated labels and colors so allocations aren't all identical
       let signal = "مراقبة متوازنة";
       let badgeClass = "bg-indigo-500/15 text-indigo-200 border-indigo-400/40";
       let barClass = "from-indigo-400 to-sky-400";
@@ -335,10 +368,9 @@
       if (evalObj.clampedNews < 0) {
         return { label: `خبر سلبي ${evalObj.clampedNews}`, cls: "text-rose-300 bg-rose-500/10 border-rose-400/35" };
       }
-      return { label: "خبر مرتبط", cls: "text-sky-300 bg-sky-500/10 border-sky-400/35" };
+      return { label: "خبر خاص بالسهم", cls: "text-sky-300 bg-sky-500/10 border-sky-400/35" };
     }
 
-    // Selects top 6 to 8 stocks and distributes with clear exponential/ranked spread
     function renderAutoPlan() {
       const budget = Math.max(500, Number(document.getElementById("budgetInput").value || 0));
       const newsWeight = Number(document.getElementById("newsWeightRange").value || 30);
@@ -359,7 +391,6 @@
       const targetCount = Math.min(8, Math.max(6, pool.length));
       const selected = pool.slice(0, Math.min(pool.length, targetCount));
 
-      // Create clear weight spread across ranks using score + rank decay
       const weights = selected.map((item, idx) => {
         const rankFactor = Math.pow(0.78, idx);
         const scoreBoost = Math.max(0.1, item.eval.combined + 0.65);
@@ -406,6 +437,7 @@
       document.getElementById("autoPlanCards").innerHTML = planItems.length
         ? planItems.map(item => {
             const nBadge = getNewsBadge(item.eval);
+            const itemTime = item.price_time || globalUpdatedAt || "";
             const newsBlock = item.eval.hasSpecificNews
               ? `<p class="text-[11px] text-slate-300 bg-slate-900/70 rounded-xl p-2.5 leading-relaxed border border-white/5">📰 ${item.latest_news}</p>`
               : "";
@@ -415,7 +447,8 @@
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <div class="font-extrabold text-sm sm:text-base text-white">${item.name}</div>
-                    <div class="text-[11px] text-slate-400 tabular-nums">${item.symbol} • ${item.priceNum.toFixed(2)} ج.م • <span class="text-emerald-300 font-bold">~${item.estShares} سهم</span></div>
+                    <div class="text-[11px] text-slate-400 tabular-nums">${item.symbol} • ${item.priceNum.toFixed(2)} ج.م ${itemTime ? `• 🕒 ${itemTime}` : ""}</div>
+                    <div class="text-[11px] text-emerald-300 font-bold tabular-nums mt-0.5">تقديري: ~${item.estShares} سهم</div>
                   </div>
                   <div class="text-left">
                     <div class="text-sm sm:text-base font-black text-emerald-300 tabular-nums">${item.amount.toLocaleString("ar-EG")} ج.م</div>
@@ -458,6 +491,7 @@
         const chg = Number(s.change_pct ?? 0);
         const chgColor = chg >= 0 ? "text-emerald-300" : "text-rose-300";
         const nBadge = getNewsBadge(s.eval);
+        const itemTime = s.price_time || globalUpdatedAt || "";
         const newsBlock = s.eval.hasSpecificNews
           ? `<div class="text-xs text-slate-300 bg-slate-900/70 border border-white/5 rounded-xl p-2.5 leading-relaxed"><span class="text-sky-300 font-bold">خبر خاص بالسهم:</span> ${s.latest_news}</div>`
           : "";
@@ -472,6 +506,7 @@
               <div class="text-left tabular-nums">
                 <div class="font-black text-sm sm:text-base text-white">${Number(s.price).toFixed(2)} ج.م</div>
                 <div class="text-xs font-extrabold ${chgColor}">${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%</div>
+                ${itemTime ? `<div class="text-[10px] text-slate-400 mt-0.5">🕒 ${itemTime}</div>` : ""}
               </div>
             </div>
 
@@ -487,7 +522,7 @@
     }
 
     function renderMarketNewsSummary() {
-      const box = document.getElementById("marketNewsBox");
+      const section = document.getElementById("marketNewsSection");
       const list = document.getElementById("marketNewsList");
       const badge = document.getElementById("marketNewsBadge");
 
@@ -495,20 +530,17 @@
       const posCount = specificNews.filter(s => Number(s.news_score ?? 0) > 0).length;
       const negCount = specificNews.filter(s => Number(s.news_score ?? 0) < 0).length;
 
-      badge.textContent = specificNews.length
-        ? `أخبار خاصة: ${specificNews.length} (${posCount}+ / ${negCount}-)`
-        : "لا توجد أخبار خاصة حالياً";
-
       if (!specificNews.length) {
-        box.classList.add("hidden");
+        section.classList.add("hidden");
         return;
       }
 
-      box.classList.remove("hidden");
-      list.innerHTML = specificNews.slice(0, 6).map(item => {
+      badge.textContent = `${specificNews.length} خبر (${posCount}+ / ${negCount}-)`;
+      section.classList.remove("hidden");
+      list.innerHTML = specificNews.slice(0, 8).map(item => {
         const score = Number(item.news_score ?? 0);
         const icon = score > 0 ? "🟢" : score < 0 ? "🔴" : "🔵";
-        return `<div class="flex items-start gap-2 bg-slate-900/60 rounded-xl p-2 border border-white/5"><span>${icon}</span><span><strong class="text-white">${item.name}:</strong> ${item.latest_news}</span></div>`;
+        return `<div class="flex items-start gap-2 bg-slate-900/60 rounded-xl p-2.5 border border-white/5"><span>${icon}</span><span><strong class="text-white">${item.name}:</strong> ${item.latest_news}</span></div>`;
       }).join("");
     }
 
@@ -580,34 +612,35 @@
 
     async function loadData() {
       const badge = document.getElementById("dataModeBadge");
-      const lastUpdateEl = document.getElementById("lastUpdateText");
+      const timeBadge = document.getElementById("priceTimeBadge");
 
       try {
         const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("No data.json");
         const json = await res.json();
         const rawList = Array.isArray(json) ? json : (json.stocks || []);
+        globalUpdatedAt = json.updated_at || "";
         const validList = sanitizeValidStocks(rawList);
 
         if (validList.length > 0) {
           stocksData = validList;
           badge.textContent = "بيانات حية نشطة";
           badge.className = "text-xs font-bold px-3.5 py-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 text-emerald-200";
-          if (json.updated_at) {
-            lastUpdateEl.textContent = `آخر تحديث: ${json.updated_at}`;
-          }
-          showToast("تم تحديث الأسهم النشطة بنجاح");
+          timeBadge.textContent = globalUpdatedAt ? `🕒 ${globalUpdatedAt}` : "🕒 محدث";
+          showToast("تم تحديث الأسعار والتوقيت بنجاح");
         } else {
           throw new Error("No valid priced stocks");
         }
       } catch (err) {
         stocksData = sanitizeValidStocks(FALLBACK_STOCKS);
+        globalUpdatedAt = "2026-12-07 13:30";
         badge.textContent = "وضع استرشادي (Fallback)";
         badge.className = "text-xs font-bold px-3.5 py-1.5 rounded-xl border border-amber-400/40 bg-amber-500/10 text-amber-200";
+        timeBadge.textContent = `🕒 ${globalUpdatedAt}`;
       }
 
-      renderMarketNewsSummary();
       renderAutoPlan();
+      renderMarketNewsSummary();
       renderStocksGrid();
       renderPortfolio();
     }
