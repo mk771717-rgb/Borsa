@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07 13:10",
+  "updated_at": "2026-12-07 13:19",
   "market": "EGX",
   "stocks": [
     {
@@ -12,7 +12,7 @@
       "sma20": 126.93,
       "sma50": 125.5,
       "news_score": 0,
-      "latest_news": "\"بنوك مصر بتوزع دهب\".. 25 مليار جنيه كاش لمساهمي CIB والتعمير والإسكان",
+      "latest_news": "في بنك القاهرة وجهينة وCIB.. أضخم صفقات الداخليين والكبار في البورصة",
       "news_source": "اليوم السابع"
     },
     {
@@ -37,9 +37,9 @@
       "rsi": 60.25,
       "sma20": 17.58,
       "sma50": 17.82,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "CIEB.CA",
@@ -50,9 +50,9 @@
       "rsi": 53.83,
       "sma20": 23.14,
       "sma50": 23.07,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "HDBK.CA",
@@ -76,9 +76,9 @@
       "rsi": 33.33,
       "sma20": 14.35,
       "sma50": 14.83,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "ADIB.CA",
@@ -89,22 +89,9 @@
       "rsi": 47.46,
       "sma20": 47.58,
       "sma50": 47.51,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
-    },
-    {
-      "symbol": "FAIS.CA",
-      "name": "بنك فيصل الإسلامي المصري",
-      "sector": "البنوك",
-      "price": 0.0,
-      "change_pct": 0.0,
-      "rsi": 50.0,
-      "sma20": 0.0,
-      "sma50": 0.0,
       "news_score": 0,
-      "latest_news": "مباشر | بنك فيصل الإسلامي المصري (FAIT)",
-      "news_source": "Mubasher"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "CICH.CA",
@@ -115,9 +102,9 @@
       "rsi": 36.3,
       "sma20": 10.3,
       "sma50": 10.79,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "EFIH.CA",
@@ -141,9 +128,9 @@
       "rsi": 33.67,
       "sma20": 2.27,
       "sma50": 2.45,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "OFH.CA",
@@ -154,9 +141,9 @@
       "rsi": 47.05,
       "sma20": 0.74,
       "sma50": 0.77,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "RACC.CA",
@@ -167,22 +154,9 @@
       "rsi": 54.32,
       "sma20": 8.02,
       "sma50": 8.26,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
-    },
-    {
-      "symbol": "QNBA.CA",
-      "name": "بنك قطر الوطني الأهلي (QNB)",
-      "sector": "البنوك",
-      "price": 0.0,
-      "change_pct": 0.0,
-      "rsi": 50.0,
-      "sma20": 0.0,
-      "sma50": 0.0,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "SAUD.CA",
@@ -193,22 +167,9 @@
       "rsi": 48.59,
       "sma20": 22.41,
       "sma50": 21.89,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
-    },
-    {
-      "symbol": "NBKE.CA",
-      "name": "بنك الكويت الوطني - مصر",
-      "sector": "البنوك",
-      "price": 0.0,
-      "change_pct": 0.0,
-      "rsi": 50.0,
-      "sma20": 0.0,
-      "sma50": 0.0,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "TMGH.CA",
@@ -219,9 +180,9 @@
       "rsi": 59.19,
       "sma20": 83.13,
       "sma50": 84.13,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "PHDC.CA",
@@ -232,22 +193,9 @@
       "rsi": 40.56,
       "sma20": 11.57,
       "sma50": 12.06,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
-    },
-    {
-      "symbol": "OCDI.CA",
-      "name": "أوراسكوم للتنمية مصر",
-      "sector": "العقارات والسياحة",
-      "price": 25.23,
-      "change_pct": -2.25,
-      "rsi": 51.02,
-      "sma20": 24.91,
-      "sma50": 25.13,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "EMFD.CA",
@@ -271,9 +219,9 @@
       "rsi": 41.84,
       "sma20": 10.52,
       "sma50": 11.78,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "HELI.CA",
@@ -284,22 +232,9 @@
       "rsi": 41.91,
       "sma20": 6.62,
       "sma50": 6.82,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
-    },
-    {
-      "symbol": "MNHD.CA",
-      "name": "مدينة مصر للإسكان والتعمير",
-      "sector": "العقارات",
-      "price": 0.0,
-      "change_pct": 0.0,
-      "rsi": 50.0,
-      "sma20": 0.0,
-      "sma50": 0.0,
       "news_score": 0,
-      "latest_news": "\"مدينة مصر\" تشتري 1.1 مليون سهم خزينة",
-      "news_source": "ايكونومي بلس"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "ORAS.CA",
@@ -310,9 +245,9 @@
       "rsi": 50.0,
       "sma20": 71.05,
       "sma50": 71.05,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "EGTS.CA",
@@ -323,9 +258,9 @@
       "rsi": 49.08,
       "sma20": 12.98,
       "sma50": 13.74,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "ELSH.CA",
@@ -349,9 +284,9 @@
       "rsi": 43.39,
       "sma20": 6.6,
       "sma50": 6.89,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "ZMID.CA",
@@ -362,9 +297,9 @@
       "rsi": 48.95,
       "sma20": 6.69,
       "sma50": 6.91,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "ABUK.CA",
@@ -388,9 +323,9 @@
       "rsi": 48.27,
       "sma20": 38.07,
       "sma50": 42.08,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "SKPC.CA",
@@ -401,9 +336,9 @@
       "rsi": 46.36,
       "sma20": 14.8,
       "sma50": 15.16,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "EGCH.CA",
@@ -414,9 +349,9 @@
       "rsi": 44.75,
       "sma20": 10.35,
       "sma50": 11.31,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "AMOC.CA",
@@ -427,35 +362,9 @@
       "rsi": 36.3,
       "sma20": 12.59,
       "sma50": 13.15,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
-    },
-    {
-      "symbol": "EKHO.CA",
-      "name": "القابضة المصرية الكويتية (بالجنيه)",
-      "sector": "متنوعة وطاقة",
-      "price": 0.0,
-      "change_pct": 0.0,
-      "rsi": 50.0,
-      "sma20": 0.0,
-      "sma50": 0.0,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
-    },
-    {
-      "symbol": "EKHOA.CA",
-      "name": "القابضة المصرية الكويتية (بالدولار)",
-      "sector": "متنوعة وطاقة",
-      "price": 0.0,
-      "change_pct": 0.0,
-      "rsi": 50.0,
-      "sma20": 0.0,
-      "sma50": 0.0,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "MICH.CA",
@@ -466,9 +375,9 @@
       "rsi": 54.54,
       "sma20": 44.9,
       "sma50": 42.72,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "ETEL.CA",
@@ -481,7 +390,7 @@
       "sma50": 135.62,
       "news_score": 0,
       "latest_news": "البورصة المصرية تعلن تسوية إصدار 50 ألف وثيقة لصندوق EGX 30 INDEX ETF",
-      "news_source": "الشرق الأوسط"
+      "news_source": "جريدة المال"
     },
     {
       "symbol": "SWDY.CA",
@@ -492,48 +401,9 @@
       "rsi": 49.66,
       "sma20": 118.25,
       "sma50": 114.33,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
-    },
-    {
-      "symbol": "AUTO.CA",
-      "name": "جي بي أوتو (غبور)",
-      "sector": "السيارات والتمويل",
-      "price": 0.0,
-      "change_pct": 0.0,
-      "rsi": 50.0,
-      "sma20": 0.0,
-      "sma50": 0.0,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
-    },
-    {
-      "symbol": "ESRS.CA",
-      "name": "حديد عز",
-      "sector": "الحديد والصلب",
-      "price": 0.0,
-      "change_pct": 0.0,
-      "rsi": 50.0,
-      "sma20": 0.0,
-      "sma50": 0.0,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
-    },
-    {
-      "symbol": "IRAX.CA",
-      "name": "إيركايروس / الأسمنت والمواد الصناعية",
-      "sector": "مواد البناء",
-      "price": 0.0,
-      "change_pct": 0.0,
-      "rsi": 50.0,
-      "sma20": 0.0,
-      "sma50": 0.0,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "MTIE.CA",
@@ -544,9 +414,9 @@
       "rsi": 43.43,
       "sma20": 6.79,
       "sma50": 7.19,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "ACGC.CA",
@@ -557,9 +427,9 @@
       "rsi": 49.37,
       "sma20": 13.66,
       "sma50": 13.52,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "KABO.CA",
@@ -570,9 +440,9 @@
       "rsi": 52.38,
       "sma20": 7.38,
       "sma50": 7.6,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "EAST.CA",
@@ -583,9 +453,9 @@
       "rsi": 52.54,
       "sma20": 33.7,
       "sma50": 31.43,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "JUFO.CA",
@@ -596,8 +466,8 @@
       "rsi": 41.02,
       "sma20": 22.92,
       "sma50": 23.6,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
+      "news_score": 0,
+      "latest_news": "في بنك القاهرة وجهينة وCIB.. أضخم صفقات الداخليين والكبار في البورصة",
       "news_source": "اليوم السابع"
     },
     {
@@ -609,9 +479,9 @@
       "rsi": 55.47,
       "sma20": 20.65,
       "sma50": 19.36,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "DOMT.CA",
@@ -622,9 +492,9 @@
       "rsi": 51.55,
       "sma20": 24.66,
       "sma50": 23.98,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "OLFI.CA",
@@ -635,9 +505,9 @@
       "rsi": 45.37,
       "sma20": 20.36,
       "sma50": 20.36,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "POUL.CA",
@@ -648,9 +518,9 @@
       "rsi": 20.51,
       "sma20": 7.91,
       "sma50": 10.18,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "ISMQ.CA",
@@ -661,9 +531,9 @@
       "rsi": 49.62,
       "sma20": 6.87,
       "sma50": 7.04,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "SUGR.CA",
@@ -674,9 +544,9 @@
       "rsi": 63.78,
       "sma20": 50.47,
       "sma50": 50.22,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "ISPH.CA",
@@ -687,9 +557,9 @@
       "rsi": 46.82,
       "sma20": 10.27,
       "sma50": 10.54,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "CLHO.CA",
@@ -700,9 +570,9 @@
       "rsi": 42.99,
       "sma20": 14.26,
       "sma50": 14.29,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "RMDA.CA",
@@ -713,9 +583,9 @@
       "rsi": 44.31,
       "sma20": 5.25,
       "sma50": 5.23,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "PHAR.CA",
@@ -726,9 +596,9 @@
       "rsi": 48.81,
       "sma20": 103.98,
       "sma50": 104.77,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "CIRA.CA",
@@ -739,9 +609,9 @@
       "rsi": 58.34,
       "sma20": 38.3,
       "sma50": 37.5,
-      "news_score": 1,
-      "latest_news": "3.8 مليار جنيه فقط فى ساعتين.. البورصة تصعد بدعم أجنبي وهدوء في السيولة",
-      "news_source": "اليوم السابع"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     }
   ]
 }
