@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07 13:47",
+  "updated_at": "2026-12-07 13:57",
   "market": "EGX",
   "stocks": [
     {
@@ -311,20 +311,6 @@
       "news_source": "Mubasher"
     },
     {
-      "symbol": "MASR.CA",
-      "name": "مدينة مصر / الإسكان",
-      "sector": "العقارات",
-      "price": 6.45,
-      "change_pct": -1.38,
-      "price_time": "2026-12-06 00:00",
-      "rsi": 43.39,
-      "sma20": 6.6,
-      "sma50": 6.89,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
-    },
-    {
       "symbol": "ZMID.CA",
       "name": "زهراء المعادي للاستثمار والتعمير",
       "sector": "العقارات",
@@ -433,8 +419,8 @@
       "sma20": 135.97,
       "sma50": 135.62,
       "news_score": 0,
-      "latest_news": "البورصة المصرية تعلن تسوية إصدار 50 ألف وثيقة لصندوق EGX 30 INDEX ETF",
-      "news_source": "جريدة المال"
+      "latest_news": "مباشر | المصرية للاتصالات (ETEL)",
+      "news_source": "Mubasher"
     },
     {
       "symbol": "SWDY.CA",
@@ -642,20 +628,6 @@
       "rsi": 44.31,
       "sma20": 5.25,
       "sma50": 5.23,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
-    },
-    {
-      "symbol": "PHAR.CA",
-      "name": "إي آي بي إيكو / الأدوية المصرية",
-      "sector": "الأدوية",
-      "price": 102.61,
-      "change_pct": 1.47,
-      "price_time": "2026-12-06 00:00",
-      "rsi": 48.81,
-      "sma20": 103.98,
-      "sma50": 104.77,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
