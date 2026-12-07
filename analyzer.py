@@ -91,6 +91,20 @@ NEGATIVE_WORDS = [
 ]
 
 
+def is_junk_headline(title: str) -> bool:
+    t = (title or "").strip()
+    if not t:
+        return True
+    # Drop headlines starting with "مباشر | " or similar empty/stub prefixes
+    if re.match(r"^(مباشر\s*\|)\s*$", t) or re.match(r"^مباشر\s*\|\s*[^ا-يa-zA-Z0-9]*$", t):
+        return True
+    if t.startswith("مباشر |"):
+        remainder = t.split("|", 1)[1].strip()
+        if len(remainder) < 8:
+            return True
+    return False
+
+
 def calculate_rsi(series: pd.Series, period: int = 14) -> float:
     series = series.dropna()
     if series is None or len(series) < period + 1:
@@ -106,7 +120,7 @@ def calculate_rsi(series: pd.Series, period: int = 14) -> float:
     return round(float(val), 2) if pd.notna(val) else 50.0
 
 
-def fetch_batch_technicals(symbols: list[str]) -> dict[str, dict]:
+def fetch_batch_technicals(symbols: list[str], fallback_time: str) -> dict[str, dict]:
     results = {}
     if not symbols:
         return results
@@ -150,12 +164,19 @@ def fetch_batch_technicals(symbols: list[str]) -> dict[str, dict]:
                 sma50 = float(close.rolling(50).mean().iloc[-1]) if len(close) >= 50 else float(close.mean())
                 rsi = calculate_rsi(close, 14)
 
+                last_idx = close.index[-1]
+                try:
+                    price_time = pd.Timestamp(last_idx).strftime("%Y-%m-%d %H:%M")
+                except Exception:
+                    price_time = fallback_time
+
                 results[sym] = {
                     "price": round(last_price, 2),
                     "change_pct": round(change_pct, 2),
                     "rsi": rsi,
                     "sma20": round(sma20, 2),
                     "sma50": round(sma50, 2),
+                    "price_time": price_time,
                 }
             except Exception as inner_err:
                 print(f"Batch parse warning for {sym}: {inner_err}")
@@ -191,6 +212,8 @@ def fetch_egx_news() -> list[dict]:
                 title = (title_el.text or "").strip() if title_el is not None else ""
                 source = (source_el.text or "أخبار السوق").strip() if source_el is not None else "أخبار السوق"
                 clean_title = re.sub(r"\s*-\s*[^-]+$", "", title).strip()
+                if is_junk_headline(clean_title):
+                    continue
                 if clean_title and clean_title not in seen_titles:
                     seen_titles.add(clean_title)
                     articles.append({"title": clean_title, "source": source})
@@ -211,19 +234,28 @@ def score_headline(text: str) -> int:
     return max(-2, min(2, score))
 
 
-# Only match news directly relevant to the stock; never force a generic market headline onto unrelated stocks
+def headline_mentions_stock(stock: dict, title: str) -> bool:
+    t_lower = title.lower()
+    raw_code = stock["symbol"].replace(".CA", "").lower()
+    terms = [k.lower() for k in stock.get("keywords", [])]
+    if raw_code and re.search(rf"(?<![a-z0-9]){re.escape(raw_code)}(?![a-z0-9])", t_lower):
+        return True
+    return any(term in t_lower for term in terms if term)
+
+
 def match_news_for_stock(stock: dict, articles: list[dict]) -> tuple[int, str, str]:
-    keywords = [k.lower() for k in stock.get("keywords", [])]
     matched_titles = []
     total_score = 0
     source_name = ""
 
     for art in articles:
-        title_lower = art["title"].lower()
-        if any(kw in title_lower for kw in keywords):
-            s = score_headline(art["title"])
+        title = art["title"]
+        if is_junk_headline(title):
+            continue
+        if headline_mentions_stock(stock, title):
+            s = score_headline(title)
             total_score += s
-            matched_titles.append(art["title"])
+            matched_titles.append(title)
             if not source_name:
                 source_name = art.get("source") or ""
 
@@ -235,8 +267,11 @@ def match_news_for_stock(stock: dict, articles: list[dict]) -> tuple[int, str, s
 
 
 def main():
+    cairo_tz = timezone(timedelta(hours=2))
+    now_str = datetime.now(cairo_tz).strftime("%Y-%m-%d %H:%M")
+
     symbols = [s["symbol"] for s in STOCKS]
-    technicals_map = fetch_batch_technicals(symbols)
+    technicals_map = fetch_batch_technicals(symbols, now_str)
     articles = fetch_egx_news()
 
     stocks_output = []
@@ -252,6 +287,7 @@ def main():
             "sector": s.get("sector", "البورصة المصرية"),
             "price": tech["price"],
             "change_pct": tech["change_pct"],
+            "price_time": tech.get("price_time", now_str),
             "rsi": tech["rsi"],
             "sma20": tech["sma20"],
             "sma50": tech["sma50"],
@@ -260,9 +296,8 @@ def main():
             "news_source": news_source,
         })
 
-    cairo_tz = timezone(timedelta(hours=2))
     payload = {
-        "updated_at": datetime.now(cairo_tz).strftime("%Y-%m-%d %H:%M"),
+        "updated_at": now_str,
         "market": "EGX",
         "stocks": stocks_output,
     }
@@ -270,7 +305,7 @@ def main():
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"Generated data.json with {len(stocks_output)} active stocks and {len(articles)} news items.")
+    print(f"Generated data.json at {now_str} with {len(stocks_output)} active stocks.")
 
 
 if __name__ == "__main__":
