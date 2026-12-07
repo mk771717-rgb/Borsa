@@ -20,7 +20,7 @@ STOCKS = [
     {"symbol": "ADIB.CA", "name": "مصرف أبوظبي الإسلامي - مصر", "sector": "البنوك", "keywords": ["أبوظبي الإسلامي", "ADIB"]},
     {"symbol": "FAIS.CA", "name": "بنك فيصل الإسلامي المصري", "sector": "البنوك", "keywords": ["فيصل الإسلامي", "FAIS"]},
     {"symbol": "CICH.CA", "name": "سي آي كابيتال القابضة", "sector": "خدمات مالية", "keywords": ["سي آي كابيتال", "CI Capital", "CICH"]},
-    {"symbol": "EFIH.CA", "name": "إي فاينانس للاستثمارات الرقمية", "sector": "التكنولوجيا المالية", "keywords": ["إي فاينانس", "e-finance", "EFIH"]},
+    {"symbol": "EFIH.CA", "name": "إي فاينانس للاستثمارات الرقمية", "sector": "التكنولوجيا المالية", "keywords": ["إي فاينانس", "اي فاينانس", "e-finance", "EFIH"]},
     {"symbol": "BTFH.CA", "name": "بلتون القابضة", "sector": "خدمات مالية", "keywords": ["بلتون", "Beltone", "BTFH"]},
     {"symbol": "OFH.CA", "name": "أوراسكوم المالية القابضة", "sector": "خدمات مالية", "keywords": ["أوراسكوم المالية", "OFH"]},
     {"symbol": "RACC.CA", "name": "الراية القابضة للاستثمارات المالية", "sector": "خدمات مالية", "keywords": ["الراية القابضة", "الراية", "RACC"]},
@@ -42,7 +42,7 @@ STOCKS = [
     {"symbol": "ZMID.CA", "name": "زهراء المعادي للاستثمار والتعمير", "sector": "العقارات", "keywords": ["زهراء المعادي", "ZMID"]},
 
     # الأسمدة والبتروكيماويات والكيماويات والطاقة
-    {"symbol": "ABUK.CA", "name": "أبو قير للأسمدة والصناعات الكيماوية", "sector": "الأسمدة والكيماويات", "keywords": ["أبو قير للأسمدة", "أبو قير", "ABUK"]},
+    {"symbol": "ABUK.CA", "name": "أبو قير للأسمدة والصناعات الكيماوية", "sector": "الأسمدة والكيماويات", "keywords": ["أبو قير للأسمدة", "ابوقير للاسمدة", "أبو قير", "ابوقير", "ABUK"]},
     {"symbol": "MFPC.CA", "name": "مصر لإنتاج الأسمدة (موبكو)", "sector": "الأسمدة والكيماويات", "keywords": ["موبكو", "MOPCO", "MFPC"]},
     {"symbol": "SKPC.CA", "name": "سيدي كرير للبتروكيماويات (سيدبك)", "sector": "البتروكيماويات", "keywords": ["سيدي كرير", "سيدبك", "SIDPEC", "SKPC"]},
     {"symbol": "EGCH.CA", "name": "كيما (الصناعات الكيماوية المصرية)", "sector": "الكيماويات", "keywords": ["كيما", "KIMA", "EGCH"]},
@@ -89,16 +89,36 @@ NEGATIVE_WORDS = [
 ]
 
 
-def is_junk_headline(title: str) -> bool:
+def is_junk_headline(title: str, matched_terms: list[str] | None = None) -> bool:
     t = (title or "").strip()
     if not t:
         return True
-    if re.match(r"^(مباشر\s*\|)\s*$", t) or re.match(r"^مباشر\s*\|\s*[^ا-يa-zA-Z0-9]*$", t):
-        return True
-    if t.startswith("مباشر |"):
-        remainder = t.split("|", 1)[1].strip()
-        if len(remainder) < 8:
+
+    # Reject headlines starting with "مباشر |" or similar empty/stub titles
+    if re.match(r"^مباشر\s*\|", t):
+        after_pipe = t.split("|", 1)[1].strip()
+        if not after_pipe:
             return True
+        if matched_terms:
+            leftover = after_pipe
+            for term in sorted(matched_terms, key=len, reverse=True):
+                leftover = re.sub(re.escape(term), " ", leftover, flags=re.IGNORECASE)
+            leftover_clean = re.sub(r"[\s|\-–—:،().]+", "", leftover)
+            if len(leftover_clean) < 12:
+                return True
+        elif len(after_pipe) < 18:
+            return True
+
+    # Ensure there is actual news text beyond just the stock name/code
+    if matched_terms:
+        remainder = t
+        for term in sorted(matched_terms, key=len, reverse=True):
+            remainder = re.sub(re.escape(term), " ", remainder, flags=re.IGNORECASE)
+        remainder_clean = re.sub(r"[\s|\-–—:،().مباشر]+", "", remainder)
+        words = [w for w in re.split(r"\s+", re.sub(r"[|\-–—:،().]+", " ", remainder).strip()) if len(w) >= 2]
+        if len(remainder_clean) < 12 or len(words) < 2:
+            return True
+
     return False
 
 
@@ -231,17 +251,22 @@ def score_headline(text: str) -> int:
     return max(-2, min(2, score))
 
 
-def headline_mentions_stock(stock: dict, title: str) -> bool:
+def get_matched_terms(stock: dict, title: str) -> list[str]:
     t_lower = (title or "").lower()
     if not t_lower:
-        return False
+        return []
 
+    matched = []
     raw_code = stock["symbol"].replace(".CA", "").strip().lower()
     if raw_code and re.search(rf"(?<![a-z0-9]){re.escape(raw_code)}(?![a-z0-9])", t_lower):
-        return True
+        matched.append(raw_code)
 
     stock_terms = [k.strip().lower() for k in stock.get("keywords", []) if k and len(k.strip()) >= 2]
-    return any(term in t_lower for term in stock_terms)
+    for term in stock_terms:
+        if term in t_lower:
+            matched.append(term)
+
+    return matched
 
 
 def match_news_for_stock(stock: dict, articles: list[dict]) -> tuple[int, str, str]:
@@ -251,14 +276,17 @@ def match_news_for_stock(stock: dict, articles: list[dict]) -> tuple[int, str, s
 
     for art in articles:
         title = (art.get("title") or "").strip()
-        if is_junk_headline(title):
+        terms = get_matched_terms(stock, title)
+        if not terms:
             continue
-        if headline_mentions_stock(stock, title):
-            s = score_headline(title)
-            total_score += s
-            matched_titles.append(title)
-            if not source_name:
-                source_name = art.get("source") or ""
+        if is_junk_headline(title, terms):
+            continue
+
+        s = score_headline(title)
+        total_score += s
+        matched_titles.append(title)
+        if not source_name:
+            source_name = art.get("source") or ""
 
     if matched_titles:
         clamped = max(-2, min(2, total_score))
