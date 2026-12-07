@@ -1,56 +1,276 @@
 import json
-import os
 import re
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 import yfinance as yf
 
 
 STOCKS = [
+    # البنوك والخدمات المالية
     {
         "symbol": "COMI.CA",
-        "name": "البنك التجاري الدولي",
+        "name": "البنك التجاري الدولي (CIB)",
+        "sector": "البنوك",
         "keywords": ["التجاري الدولي", "CIB", "COMI", "البنك التجاري"],
     },
     {
-        "symbol": "TMGH.CA",
-        "name": "مجموعة طلعت مصطفى",
-        "keywords": ["طلعت مصطفى", "TMGH", "مدينتي", "الرحاب"],
+        "symbol": "HRHO.CA",
+        "name": "إي إف جي القابضة (EFG)",
+        "sector": "خدمات مالية",
+        "keywords": ["إي إف جي", "هيرميس", "HRHO", "EFG"],
     },
     {
         "symbol": "FWRY.CA",
-        "name": "فوري للبنوك والمدفوعات",
+        "name": "فوري للمدفوعات الرقمية",
+        "sector": "التكنولوجيا المالية",
         "keywords": ["فوري", "FWRY", "المدفوعات الرقمية"],
     },
     {
-        "symbol": "HRHO.CA",
-        "name": "إي إف جي القابضة",
-        "keywords": ["إي إف جي", "هيرميس", "HRHO", "EFG"],
+        "symbol": "CIEB.CA",
+        "name": "كريدي أجريكول مصر",
+        "sector": "البنوك",
+        "keywords": ["كريدي أجريكول", "CIEB", "Credit Agricole"],
+    },
+    {
+        "symbol": "HDBK.CA",
+        "name": "بنك التعمير والإسكان",
+        "sector": "البنوك",
+        "keywords": ["التعمير والإسكان", "HDBK"],
+    },
+    {
+        "symbol": "EXPA.CA",
+        "name": "البنك المصري لتنمية الصادرات",
+        "sector": "البنوك",
+        "keywords": ["تنمية الصادرات", "EBank", "EXPA"],
+    },
+    {
+        "symbol": "ADIB.CA",
+        "name": "مصرف أبوظبي الإسلامي - مصر",
+        "sector": "البنوك",
+        "keywords": ["أبوظبي الإسلامي", "ADIB"],
+    },
+    {
+        "symbol": "FAIS.CA",
+        "name": "بنك فيصل الإسلامي المصري",
+        "sector": "البنوك",
+        "keywords": ["فيصل الإسلامي", "FAIS"],
+    },
+    {
+        "symbol": "CICH.CA",
+        "name": "سي آي كابيتال القابضة",
+        "sector": "خدمات مالية",
+        "keywords": ["سي آي كابيتال", "CI Capital", "CICH"],
+    },
+    {
+        "symbol": "EFIH.CA",
+        "name": "إي فاينانس للاستثمارات الرقمية",
+        "sector": "التكنولوجيا المالية",
+        "keywords": ["إي فاينانس", "e-finance", "EFIH"],
+    },
+
+    # العقارات والمقاولات
+    {
+        "symbol": "TMGH.CA",
+        "name": "مجموعة طلعت مصطفى القابضة",
+        "sector": "العقارات",
+        "keywords": ["طلعت مصطفى", "TMGH", "مدينتي", "الرحاب", "نور"],
+    },
+    {
+        "symbol": "PHDC.CA",
+        "name": "بالم هيلز للتعمير",
+        "sector": "العقارات",
+        "keywords": ["بالم هيلز", "Palm Hills", "PHDC"],
+    },
+    {
+        "symbol": "OCDI.CA",
+        "name": "أوراسكوم للتنمية مصر",
+        "sector": "العقارات والسياحة",
+        "keywords": ["أوراسكوم للتنمية", "الجونة", "OCDI"],
+    },
+    {
+        "symbol": "EMFD.CA",
+        "name": "إعمار مصر للتنمية",
+        "sector": "العقارات",
+        "keywords": ["إعمار مصر", "Emaar Misr", "EMFD", "مراسي"],
+    },
+    {
+        "symbol": "ORHD.CA",
+        "name": "أوراسكوم القابضة للتنمية",
+        "sector": "العقارات والسياحة",
+        "keywords": ["أوراسكوم القابضة", "ORHD"],
+    },
+    {
+        "symbol": "HELI.CA",
+        "name": "مصر الجديدة للإسكان والتعمير",
+        "sector": "العقارات",
+        "keywords": ["مصر الجديدة للإسكان", "HELI", "هليوبوليس"],
+    },
+    {
+        "symbol": "MNHD.CA",
+        "name": "مدينة مصر للإسكان والتعمير",
+        "sector": "العقارات",
+        "keywords": ["مدينة مصر", "مدينة نصر للإسكان", "MNHD"],
+    },
+    {
+        "symbol": "ORAS.CA",
+        "name": "أوراسكوم كونستراكشون",
+        "sector": "المقاولات والهندسة",
+        "keywords": ["أوراسكوم كونستراكشون", "Orascom Construction", "ORAS"],
+    },
+
+    # الأسمدة والبتروكيماويات والكيماويات
+    {
+        "symbol": "ABUK.CA",
+        "name": "أبو قير للأسمدة والصناعات الكيماوية",
+        "sector": "الأسمدة والكيماويات",
+        "keywords": ["أبو قير للأسمدة", "ABUK"],
+    },
+    {
+        "symbol": "MFPC.CA",
+        "name": "مصر لإنتاج الأسمدة (موبكو)",
+        "sector": "الأسمدة والكيماويات",
+        "keywords": ["موبكو", "MOPCO", "MFPC"],
+    },
+    {
+        "symbol": "SKPC.CA",
+        "name": "سيدي كرير للبتروكيماويات (سيدبك)",
+        "sector": "البتروكيماويات",
+        "keywords": ["سيدي كرير", "سيدبك", "SIDPEC", "SKPC"],
+    },
+    {
+        "symbol": "EGCH.CA",
+        "name": "كيما (الصناعات الكيماوية المصرية)",
+        "sector": "الكيماويات",
+        "keywords": ["كيما", "KIMA", "EGCH"],
+    },
+    {
+        "symbol": "AMOC.CA",
+        "name": "الإسكندرية للزيوت المعدنية (أموك)",
+        "sector": "الطاقة والزيوت",
+        "keywords": ["أموك", "AMOC", "الزيوت المعدنية"],
+    },
+
+    # الاتصالات والكهرباء والصناعة
+    {
+        "symbol": "ETEL.CA",
+        "name": "المصرية للاتصالات (WE)",
+        "sector": "الاتصالات",
+        "keywords": ["المصرية للاتصالات", "WE", "ETEL", "وي"],
     },
     {
         "symbol": "SWDY.CA",
         "name": "السويدي إليكتريك",
-        "keywords": ["السويدي", "SWDY", "الكابلات"],
+        "sector": "الكابلات والهندسة",
+        "keywords": ["السويدي", "Elsewedy", "SWDY", "الكابلات"],
     },
+    {
+        "symbol": "EKHO.CA",
+        "name": "القابضة المصرية الكويتية (بالجنيه)",
+        "sector": "متنوعة وطاقة",
+        "keywords": ["المصرية الكويتية", "EKHO"],
+    },
+    {
+        "symbol": "EKHOA.CA",
+        "name": "القابضة المصرية الكويتية (بالدولار)",
+        "sector": "متنوعة وطاقة",
+        "keywords": ["المصرية الكويتية", "EKHOA"],
+    },
+    {
+        "symbol": "AUTO.CA",
+        "name": "جي بي أوتو (غبور)",
+        "sector": "السيارات والتمويل",
+        "keywords": ["جي بي أوتو", "غبور", "GB Auto", "AUTO"],
+    },
+    {
+        "symbol": "ESRS.CA",
+        "name": "حديد عز",
+        "sector": "الحديد والصلب",
+        "keywords": ["حديد عز", "Ezz Steel", "ESRS"],
+    },
+    {
+        "symbol": "IRAX.CA",
+        "name": "إيركايروس / الأسمنت والمواد الصناعية",
+        "sector": "مواد البناء",
+        "keywords": ["إيركايروس", "الأسمنت", "IRAX"],
+    },
+
+    # الأغذية والمشروبات والاستهلاك
     {
         "symbol": "EAST.CA",
         "name": "إيسترن كومباني",
-        "keywords": ["إيسترن كومباني", "EAST", "الدخان", "السجائر"],
+        "sector": "الأغذية والدخان",
+        "keywords": ["إيسترن كومباني", "EAST", "الدخان"],
+    },
+    {
+        "symbol": "JUFO.CA",
+        "name": "جهينة للصناعات الغذائية",
+        "sector": "الأغذية والمشروبات",
+        "keywords": ["جهينة", "Juhayna", "JUFO"],
+    },
+    {
+        "symbol": "EFID.CA",
+        "name": "إيديتا للصناعات الغذائية",
+        "sector": "الأغذية والمشروبات",
+        "keywords": ["إيديتا", "Edita", "EFID"],
+    },
+    {
+        "symbol": "DOMT.CA",
+        "name": "الصناعات الغذائية العربية (دومتي)",
+        "sector": "الأغذية والمشروبات",
+        "keywords": ["دومتي", "Domty", "DOMT"],
+    },
+    {
+        "symbol": "OLFI.CA",
+        "name": "أوديون / العبور للصناعات الغذائية",
+        "sector": "الأغذية والمشروبات",
+        "keywords": ["العبور للأغذية", "OLFI"],
+    },
+    {
+        "symbol": "MTIE.CA",
+        "name": "إم إم جروب للصناعة والتجارة العالمية",
+        "sector": "التجارة والتوزيع",
+        "keywords": ["إم إم جروب", "MM Group", "MTIE"],
+    },
+
+    # الصحة والخدمات الطبية والنقل
+    {
+        "symbol": "ISPH.CA",
+        "name": "ابن سينا فارما",
+        "sector": "الأدوية والتوزيع",
+        "keywords": ["ابن سينا فارما", "Ibnsina", "ISPH"],
+    },
+    {
+        "symbol": "CLHO.CA",
+        "name": "مستشفى كليوباترا",
+        "sector": "الرعاية الصحية",
+        "keywords": ["مستشفى كليوباترا", "Cleopatra Hospital", "CLHO"],
+    },
+    {
+        "symbol": "RMDA.CA",
+        "name": "العاشر من رمضان للصناعات الدوائية (راميدا)",
+        "sector": "الأدوية",
+        "keywords": ["راميدا", "Rameda", "RMDA"],
+    },
+    {
+        "symbol": "EGTS.CA",
+        "name": "المصرية للمنتجعات السياحية",
+        "sector": "السياحة",
+        "keywords": ["المنتجعات السياحية", "EGTS"],
     },
 ]
 
 POSITIVE_WORDS = [
     "ارتفاع", "صعود", "نمو", "أرباح", "توزيع", "كوبون", "أسهم مجانية",
-    "استحواذ", "تعاقد", "عقد جديد", "زيادة", "تحسن", "قفزة", "مكاسب", "توسع"
+    "استحواذ", "تعاقد", "عقد جديد", "زيادة", "تحسن", "قفزة", "مكاسب", "توسع", "إطلاق"
 ]
 
 NEGATIVE_WORDS = [
     "تراجع", "انخفاض", "هبوط", "خسائر", "خسارة", "غرامة", "إيقاف",
-    "شطب", "تحقيق", "أزمة", "عجز", "مخالفة", "ضغوط", "بيع", "مبيعات ضعيفة"
+    "شطب", "تحقيق", "أزمة", "عجز", "مخالفة", "ضغوط", "هبوط حاد", "مبيعات ضعيفة"
 ]
 
 
@@ -103,6 +323,7 @@ def fetch_egx_news() -> list[dict]:
     queries = [
         "البورصة المصرية أسهم",
         "EGX أخبار الشركات المصرية",
+        "اقتصاد مصر أرباح شركات البورصة",
     ]
     articles = []
     seen_titles = set()
@@ -118,7 +339,7 @@ def fetch_egx_news() -> list[dict]:
             with urllib.request.urlopen(req, timeout=12) as resp:
                 xml_data = resp.read()
             root = ET.fromstring(xml_data)
-            for item in root.findall(".//item")[:20]:
+            for item in root.findall(".//item")[:25]:
                 title_el = item.find("title")
                 source_el = item.find("source")
                 title = (title_el.text or "").strip() if title_el is not None else ""
@@ -162,9 +383,8 @@ def match_news_for_stock(stock: dict, articles: list[dict]) -> tuple[int, str, s
         clamped = max(-2, min(2, total_score))
         return clamped, matched_titles[0], source_name
 
-    # Fallback to general market sentiment if no direct company headline matched
     if articles:
-        general_scores = [score_headline(a["title"]) for a in articles[:8]]
+        general_scores = [score_headline(a["title"]) for a in articles[:10]]
         avg_s = sum(general_scores)
         general_score = 1 if avg_s >= 2 else (-1 if avg_s <= -2 else 0)
         return general_score, articles[0]["title"], articles[0].get("source") or "أخبار السوق"
@@ -182,6 +402,7 @@ def main():
         stocks_output.append({
             "symbol": s["symbol"],
             "name": s["name"],
+            "sector": s.get("sector", "البورصة المصرية"),
             "price": tech["price"],
             "change_pct": tech["change_pct"],
             "rsi": tech["rsi"],
