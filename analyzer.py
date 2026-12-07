@@ -10,257 +10,74 @@ import yfinance as yf
 
 
 STOCKS = [
-    # البنوك والخدمات المالية
-    {
-        "symbol": "COMI.CA",
-        "name": "البنك التجاري الدولي (CIB)",
-        "sector": "البنوك",
-        "keywords": ["التجاري الدولي", "CIB", "COMI", "البنك التجاري"],
-    },
-    {
-        "symbol": "HRHO.CA",
-        "name": "إي إف جي القابضة (EFG)",
-        "sector": "خدمات مالية",
-        "keywords": ["إي إف جي", "هيرميس", "HRHO", "EFG"],
-    },
-    {
-        "symbol": "FWRY.CA",
-        "name": "فوري للمدفوعات الرقمية",
-        "sector": "التكنولوجيا المالية",
-        "keywords": ["فوري", "FWRY", "المدفوعات الرقمية"],
-    },
-    {
-        "symbol": "CIEB.CA",
-        "name": "كريدي أجريكول مصر",
-        "sector": "البنوك",
-        "keywords": ["كريدي أجريكول", "CIEB", "Credit Agricole"],
-    },
-    {
-        "symbol": "HDBK.CA",
-        "name": "بنك التعمير والإسكان",
-        "sector": "البنوك",
-        "keywords": ["التعمير والإسكان", "HDBK"],
-    },
-    {
-        "symbol": "EXPA.CA",
-        "name": "البنك المصري لتنمية الصادرات",
-        "sector": "البنوك",
-        "keywords": ["تنمية الصادرات", "EBank", "EXPA"],
-    },
-    {
-        "symbol": "ADIB.CA",
-        "name": "مصرف أبوظبي الإسلامي - مصر",
-        "sector": "البنوك",
-        "keywords": ["أبوظبي الإسلامي", "ADIB"],
-    },
-    {
-        "symbol": "FAIS.CA",
-        "name": "بنك فيصل الإسلامي المصري",
-        "sector": "البنوك",
-        "keywords": ["فيصل الإسلامي", "FAIS"],
-    },
-    {
-        "symbol": "CICH.CA",
-        "name": "سي آي كابيتال القابضة",
-        "sector": "خدمات مالية",
-        "keywords": ["سي آي كابيتال", "CI Capital", "CICH"],
-    },
-    {
-        "symbol": "EFIH.CA",
-        "name": "إي فاينانس للاستثمارات الرقمية",
-        "sector": "التكنولوجيا المالية",
-        "keywords": ["إي فاينانس", "e-finance", "EFIH"],
-    },
+    # البنوك والخدمات المالية والتكنولوجيا المالية
+    {"symbol": "COMI.CA", "name": "البنك التجاري الدولي (CIB)", "sector": "البنوك", "keywords": ["التجاري الدولي", "CIB", "COMI", "البنك التجاري"]},
+    {"symbol": "HRHO.CA", "name": "إي إف جي القابضة (EFG)", "sector": "خدمات مالية", "keywords": ["إي إف جي", "هيرميس", "HRHO", "EFG"]},
+    {"symbol": "FWRY.CA", "name": "فوري للمدفوعات الرقمية", "sector": "التكنولوجيا المالية", "keywords": ["فوري", "FWRY", "المدفوعات الرقمية"]},
+    {"symbol": "CIEB.CA", "name": "كريدي أجريكول مصر", "sector": "البنوك", "keywords": ["كريدي أجريكول", "CIEB", "Credit Agricole"]},
+    {"symbol": "HDBK.CA", "name": "بنك التعمير والإسكان", "sector": "البنوك", "keywords": ["التعمير والإسكان", "HDBK"]},
+    {"symbol": "EXPA.CA", "name": "البنك المصري لتنمية الصادرات", "sector": "البنوك", "keywords": ["تنمية الصادرات", "EBank", "EXPA"]},
+    {"symbol": "ADIB.CA", "name": "مصرف أبوظبي الإسلامي - مصر", "sector": "البنوك", "keywords": ["أبوظبي الإسلامي", "ADIB"]},
+    {"symbol": "FAIS.CA", "name": "بنك فيصل الإسلامي المصري", "sector": "البنوك", "keywords": ["فيصل الإسلامي", "FAIS"]},
+    {"symbol": "CICH.CA", "name": "سي آي كابيتال القابضة", "sector": "خدمات مالية", "keywords": ["سي آي كابيتال", "CI Capital", "CICH"]},
+    {"symbol": "EFIH.CA", "name": "إي فاينانس للاستثمارات الرقمية", "sector": "التكنولوجيا المالية", "keywords": ["إي فاينانس", "e-finance", "EFIH"]},
+    {"symbol": "BTFH.CA", "name": "بلتون القابضة", "sector": "خدمات مالية", "keywords": ["بلتون", "Beltone", "BTFH"]},
+    {"symbol": "OFH.CA", "name": "أوراسكوم المالية القابضة", "sector": "خدمات مالية", "keywords": ["أوراسكوم المالية", "OFH"]},
+    {"symbol": "RACC.CA", "name": "الراية القابضة للاستثمارات المالية", "sector": "خدمات مالية", "keywords": ["الراية القابضة", "RACC"]},
+    {"symbol": "QNBA.CA", "name": "بنك قطر الوطني الأهلي (QNB)", "sector": "البنوك", "keywords": ["قطر الوطني", "QNB", "QNBA"]},
+    {"symbol": "SAUD.CA", "name": "البنك السعودي المصري للاستثمار", "sector": "البنوك", "keywords": ["السعودي المصري", "SAUD"]},
+    {"symbol": "NBKE.CA", "name": "بنك الكويت الوطني - مصر", "sector": "البنوك", "keywords": ["الكويت الوطني", "NBK", "NBKE"]},
 
-    # العقارات والمقاولات
-    {
-        "symbol": "TMGH.CA",
-        "name": "مجموعة طلعت مصطفى القابضة",
-        "sector": "العقارات",
-        "keywords": ["طلعت مصطفى", "TMGH", "مدينتي", "الرحاب", "نور"],
-    },
-    {
-        "symbol": "PHDC.CA",
-        "name": "بالم هيلز للتعمير",
-        "sector": "العقارات",
-        "keywords": ["بالم هيلز", "Palm Hills", "PHDC"],
-    },
-    {
-        "symbol": "OCDI.CA",
-        "name": "أوراسكوم للتنمية مصر",
-        "sector": "العقارات والسياحة",
-        "keywords": ["أوراسكوم للتنمية", "الجونة", "OCDI"],
-    },
-    {
-        "symbol": "EMFD.CA",
-        "name": "إعمار مصر للتنمية",
-        "sector": "العقارات",
-        "keywords": ["إعمار مصر", "Emaar Misr", "EMFD", "مراسي"],
-    },
-    {
-        "symbol": "ORHD.CA",
-        "name": "أوراسكوم القابضة للتنمية",
-        "sector": "العقارات والسياحة",
-        "keywords": ["أوراسكوم القابضة", "ORHD"],
-    },
-    {
-        "symbol": "HELI.CA",
-        "name": "مصر الجديدة للإسكان والتعمير",
-        "sector": "العقارات",
-        "keywords": ["مصر الجديدة للإسكان", "HELI", "هليوبوليس"],
-    },
-    {
-        "symbol": "MNHD.CA",
-        "name": "مدينة مصر للإسكان والتعمير",
-        "sector": "العقارات",
-        "keywords": ["مدينة مصر", "مدينة نصر للإسكان", "MNHD"],
-    },
-    {
-        "symbol": "ORAS.CA",
-        "name": "أوراسكوم كونستراكشون",
-        "sector": "المقاولات والهندسة",
-        "keywords": ["أوراسكوم كونستراكشون", "Orascom Construction", "ORAS"],
-    },
+    # العقارات والمقاولات والسياحة
+    {"symbol": "TMGH.CA", "name": "مجموعة طلعت مصطفى القابضة", "sector": "العقارات", "keywords": ["طلعت مصطفى", "TMGH", "مدينتي", "الرحاب", "نور"]},
+    {"symbol": "PHDC.CA", "name": "بالم هيلز للتعمير", "sector": "العقارات", "keywords": ["بالم هيلز", "Palm Hills", "PHDC"]},
+    {"symbol": "OCDI.CA", "name": "أوراسكوم للتنمية مصر", "sector": "العقارات والسياحة", "keywords": ["أوراسكوم للتنمية", "الجونة", "OCDI"]},
+    {"symbol": "EMFD.CA", "name": "إعمار مصر للتنمية", "sector": "العقارات", "keywords": ["إعمار مصر", "Emaar Misr", "EMFD", "مراسي"]},
+    {"symbol": "ORHD.CA", "name": "أوراسكوم القابضة للتنمية", "sector": "العقارات والسياحة", "keywords": ["أوراسكوم القابضة", "ORHD"]},
+    {"symbol": "HELI.CA", "name": "مصر الجديدة للإسكان والتعمير", "sector": "العقارات", "keywords": ["مصر الجديدة للإسكان", "HELI", "هليوبوليس"]},
+    {"symbol": "MNHD.CA", "name": "مدينة مصر للإسكان والتعمير", "sector": "العقارات", "keywords": ["مدينة مصر", "مدينة نصر للإسكان", "MNHD"]},
+    {"symbol": "ORAS.CA", "name": "أوراسكوم كونستراكشون", "sector": "المقاولات والهندسة", "keywords": ["أوراسكوم كونستراكشون", "Orascom Construction", "ORAS"]},
+    {"symbol": "EGTS.CA", "name": "المصرية للمنتجعات السياحية", "sector": "السياحة", "keywords": ["المنتجعات السياحية", "EGTS"]},
+    {"symbol": "ELSH.CA", "name": "الشمس للإسكان والتعمير", "sector": "العقارات", "keywords": ["الشمس للإسكان", "ELSH"]},
+    {"symbol": "MASR.CA", "name": "مدينة مصر / الإسكان", "sector": "العقارات", "keywords": ["الإسكان والتعمير", "MASR"]},
+    {"symbol": "ZMID.CA", "name": "زهراء المعادي للاستثمار والتعمير", "sector": "العقارات", "keywords": ["زهراء المعادي", "ZMID"]},
 
-    # الأسمدة والبتروكيماويات والكيماويات
-    {
-        "symbol": "ABUK.CA",
-        "name": "أبو قير للأسمدة والصناعات الكيماوية",
-        "sector": "الأسمدة والكيماويات",
-        "keywords": ["أبو قير للأسمدة", "ABUK"],
-    },
-    {
-        "symbol": "MFPC.CA",
-        "name": "مصر لإنتاج الأسمدة (موبكو)",
-        "sector": "الأسمدة والكيماويات",
-        "keywords": ["موبكو", "MOPCO", "MFPC"],
-    },
-    {
-        "symbol": "SKPC.CA",
-        "name": "سيدي كرير للبتروكيماويات (سيدبك)",
-        "sector": "البتروكيماويات",
-        "keywords": ["سيدي كرير", "سيدبك", "SIDPEC", "SKPC"],
-    },
-    {
-        "symbol": "EGCH.CA",
-        "name": "كيما (الصناعات الكيماوية المصرية)",
-        "sector": "الكيماويات",
-        "keywords": ["كيما", "KIMA", "EGCH"],
-    },
-    {
-        "symbol": "AMOC.CA",
-        "name": "الإسكندرية للزيوت المعدنية (أموك)",
-        "sector": "الطاقة والزيوت",
-        "keywords": ["أموك", "AMOC", "الزيوت المعدنية"],
-    },
+    # الأسمدة والبتروكيماويات والكيماويات والطاقة
+    {"symbol": "ABUK.CA", "name": "أبو قير للأسمدة والصناعات الكيماوية", "sector": "الأسمدة والكيماويات", "keywords": ["أبو قير للأسمدة", "ABUK"]},
+    {"symbol": "MFPC.CA", "name": "مصر لإنتاج الأسمدة (موبكو)", "sector": "الأسمدة والكيماويات", "keywords": ["موبكو", "MOPCO", "MFPC"]},
+    {"symbol": "SKPC.CA", "name": "سيدي كرير للبتروكيماويات (سيدبك)", "sector": "البتروكيماويات", "keywords": ["سيدي كرير", "سيدبك", "SIDPEC", "SKPC"]},
+    {"symbol": "EGCH.CA", "name": "كيما (الصناعات الكيماوية المصرية)", "sector": "الكيماويات", "keywords": ["كيما", "KIMA", "EGCH"]},
+    {"symbol": "AMOC.CA", "name": "الإسكندرية للزيوت المعدنية (أموك)", "sector": "الطاقة والزيوت", "keywords": ["أموك", "AMOC", "الزيوت المعدنية"]},
+    {"symbol": "EKHO.CA", "name": "القابضة المصرية الكويتية (بالجنيه)", "sector": "متنوعة وطاقة", "keywords": ["المصرية الكويتية", "EKHO"]},
+    {"symbol": "EKHOA.CA", "name": "القابضة المصرية الكويتية (بالدولار)", "sector": "متنوعة وطاقة", "keywords": ["المصرية الكويتية", "EKHOA"]},
+    {"symbol": "MICH.CA", "name": "مصر للصناعات الكيماوية", "sector": "الكيماويات", "keywords": ["مصر للصناعات الكيماوية", "MICH"]},
 
-    # الاتصالات والكهرباء والصناعة
-    {
-        "symbol": "ETEL.CA",
-        "name": "المصرية للاتصالات (WE)",
-        "sector": "الاتصالات",
-        "keywords": ["المصرية للاتصالات", "WE", "ETEL", "وي"],
-    },
-    {
-        "symbol": "SWDY.CA",
-        "name": "السويدي إليكتريك",
-        "sector": "الكابلات والهندسة",
-        "keywords": ["السويدي", "Elsewedy", "SWDY", "الكابلات"],
-    },
-    {
-        "symbol": "EKHO.CA",
-        "name": "القابضة المصرية الكويتية (بالجنيه)",
-        "sector": "متنوعة وطاقة",
-        "keywords": ["المصرية الكويتية", "EKHO"],
-    },
-    {
-        "symbol": "EKHOA.CA",
-        "name": "القابضة المصرية الكويتية (بالدولار)",
-        "sector": "متنوعة وطاقة",
-        "keywords": ["المصرية الكويتية", "EKHOA"],
-    },
-    {
-        "symbol": "AUTO.CA",
-        "name": "جي بي أوتو (غبور)",
-        "sector": "السيارات والتمويل",
-        "keywords": ["جي بي أوتو", "غبور", "GB Auto", "AUTO"],
-    },
-    {
-        "symbol": "ESRS.CA",
-        "name": "حديد عز",
-        "sector": "الحديد والصلب",
-        "keywords": ["حديد عز", "Ezz Steel", "ESRS"],
-    },
-    {
-        "symbol": "IRAX.CA",
-        "name": "إيركايروس / الأسمنت والمواد الصناعية",
-        "sector": "مواد البناء",
-        "keywords": ["إيركايروس", "الأسمنت", "IRAX"],
-    },
+    # الاتصالات والكهرباء والحديد والسيارات والصناعة
+    {"symbol": "ETEL.CA", "name": "المصرية للاتصالات (WE)", "sector": "الاتصالات", "keywords": ["المصرية للاتصالات", "WE", "ETEL", "وي"]},
+    {"symbol": "SWDY.CA", "name": "السويدي إليكتريك", "sector": "الكابلات والهندسة", "keywords": ["السويدي", "Elsewedy", "SWDY", "الكابلات"]},
+    {"symbol": "AUTO.CA", "name": "جي بي أوتو (غبور)", "sector": "السيارات والتمويل", "keywords": ["جي بي أوتو", "غبور", "GB Auto", "AUTO"]},
+    {"symbol": "ESRS.CA", "name": "حديد عز", "sector": "الحديد والصلب", "keywords": ["حديد عز", "Ezz Steel", "ESRS"]},
+    {"symbol": "IRAX.CA", "name": "إيركايروس / الأسمنت والمواد الصناعية", "sector": "مواد البناء", "keywords": ["إيركايروس", "الأسمنت", "IRAX"]},
+    {"symbol": "MTIE.CA", "name": "إم إم جروب للصناعة والتجارة العالمية", "sector": "التجارة والتوزيع", "keywords": ["إم إم جروب", "MM Group", "MTIE"]},
+    {"symbol": "ACGC.CA", "name": "العربية لحليج الأقطان", "sector": "الغزل والنسيج", "keywords": ["حليج الأقطان", "ACGC"]},
+    {"symbol": "KABO.CA", "name": "النصر للملابس والمنسوجات (كابو)", "sector": "الغزل والنسيج", "keywords": ["كابو", "KABO"]},
 
     # الأغذية والمشروبات والاستهلاك
-    {
-        "symbol": "EAST.CA",
-        "name": "إيسترن كومباني",
-        "sector": "الأغذية والدخان",
-        "keywords": ["إيسترن كومباني", "EAST", "الدخان"],
-    },
-    {
-        "symbol": "JUFO.CA",
-        "name": "جهينة للصناعات الغذائية",
-        "sector": "الأغذية والمشروبات",
-        "keywords": ["جهينة", "Juhayna", "JUFO"],
-    },
-    {
-        "symbol": "EFID.CA",
-        "name": "إيديتا للصناعات الغذائية",
-        "sector": "الأغذية والمشروبات",
-        "keywords": ["إيديتا", "Edita", "EFID"],
-    },
-    {
-        "symbol": "DOMT.CA",
-        "name": "الصناعات الغذائية العربية (دومتي)",
-        "sector": "الأغذية والمشروبات",
-        "keywords": ["دومتي", "Domty", "DOMT"],
-    },
-    {
-        "symbol": "OLFI.CA",
-        "name": "أوديون / العبور للصناعات الغذائية",
-        "sector": "الأغذية والمشروبات",
-        "keywords": ["العبور للأغذية", "OLFI"],
-    },
-    {
-        "symbol": "MTIE.CA",
-        "name": "إم إم جروب للصناعة والتجارة العالمية",
-        "sector": "التجارة والتوزيع",
-        "keywords": ["إم إم جروب", "MM Group", "MTIE"],
-    },
+    {"symbol": "EAST.CA", "name": "إيسترن كومباني", "sector": "الأغذية والدخان", "keywords": ["إيسترن كومباني", "EAST", "الدخان"]},
+    {"symbol": "JUFO.CA", "name": "جهينة للصناعات الغذائية", "sector": "الأغذية والمشروبات", "keywords": ["جهينة", "Juhayna", "JUFO"]},
+    {"symbol": "EFID.CA", "name": "إيديتا للصناعات الغذائية", "sector": "الأغذية والمشروبات", "keywords": ["إيديتا", "Edita", "EFID"]},
+    {"symbol": "DOMT.CA", "name": "الصناعات الغذائية العربية (دومتي)", "sector": "الأغذية والمشروبات", "keywords": ["دومتي", "Domty", "DOMT"]},
+    {"symbol": "OLFI.CA", "name": "العبور للصناعات الغذائية", "sector": "الأغذية والمشروبات", "keywords": ["العبور للأغذية", "OLFI"]},
+    {"symbol": "POUL.CA", "name": "القاهرة للدواجن", "sector": "الأغذية والدواجن", "keywords": ["القاهرة للدواجن", "POUL"]},
+    {"symbol": "ISMQ.CA", "name": "الإسماعيلية مصر للدواجن", "sector": "الأغذية والدواجن", "keywords": ["الإسماعيلية للدواجن", "ISMQ"]},
+    {"symbol": "SUGR.CA", "name": "الدلتا للسكر", "sector": "الأغذية والزراعة", "keywords": ["الدلتا للسكر", "SUGR"]},
 
-    # الصحة والخدمات الطبية والنقل
-    {
-        "symbol": "ISPH.CA",
-        "name": "ابن سينا فارما",
-        "sector": "الأدوية والتوزيع",
-        "keywords": ["ابن سينا فارما", "Ibnsina", "ISPH"],
-    },
-    {
-        "symbol": "CLHO.CA",
-        "name": "مستشفى كليوباترا",
-        "sector": "الرعاية الصحية",
-        "keywords": ["مستشفى كليوباترا", "Cleopatra Hospital", "CLHO"],
-    },
-    {
-        "symbol": "RMDA.CA",
-        "name": "العاشر من رمضان للصناعات الدوائية (راميدا)",
-        "sector": "الأدوية",
-        "keywords": ["راميدا", "Rameda", "RMDA"],
-    },
-    {
-        "symbol": "EGTS.CA",
-        "name": "المصرية للمنتجعات السياحية",
-        "sector": "السياحة",
-        "keywords": ["المنتجعات السياحية", "EGTS"],
-    },
+    # الصحة والأدوية والتعليم والخدمات
+    {"symbol": "ISPH.CA", "name": "ابن سينا فارما", "sector": "الأدوية والتوزيع", "keywords": ["ابن سينا فارما", "Ibnsina", "ISPH"]},
+    {"symbol": "CLHO.CA", "name": "مستشفى كليوباترا", "sector": "الرعاية الصحية", "keywords": ["مستشفى كليوباترا", "Cleopatra Hospital", "CLHO"]},
+    {"symbol": "RMDA.CA", "name": "العاشر من رمضان للصناعات الدوائية (راميدا)", "sector": "الأدوية", "keywords": ["راميدا", "Rameda", "RMDA"]},
+    {"symbol": "PHAR.CA", "name": "إي آي بي إيكو / الأدوية المصرية", "sector": "الأدوية", "keywords": ["الأدوية", "PHAR"]},
+    {"symbol": "CIRA.CA", "name": "القاهرة للاستثمار والتنمية العقارية (CIRA)", "sector": "التعليم والخدمات", "keywords": ["CIRA", "القاهرة للاستثمار", "التعليم"]},
 ]
 
 POSITIVE_WORDS = [
@@ -275,6 +92,7 @@ NEGATIVE_WORDS = [
 
 
 def calculate_rsi(series: pd.Series, period: int = 14) -> float:
+    series = series.dropna()
     if series is None or len(series) < period + 1:
         return 50.0
     delta = series.diff()
@@ -288,35 +106,63 @@ def calculate_rsi(series: pd.Series, period: int = 14) -> float:
     return round(float(val), 2) if pd.notna(val) else 50.0
 
 
-def fetch_stock_technical(symbol: str) -> dict:
+def fetch_batch_technicals(symbols: list[str]) -> dict[str, dict]:
+    results = {
+        sym: {"price": 0.0, "change_pct": 0.0, "rsi": 50.0, "sma20": 0.0, "sma50": 0.0}
+        for sym in symbols
+    }
+    if not symbols:
+        return results
+
     try:
-        ticker = yf.Ticker(symbol)
-        hist = ticker.history(period="3mo", interval="1d")
-        if hist is None or hist.empty or "Close" not in hist:
-            return {"price": 0.0, "change_pct": 0.0, "rsi": 50.0, "sma20": 0.0, "sma50": 0.0}
+        df = yf.download(
+            tickers=" ".join(symbols),
+            period="3mo",
+            interval="1d",
+            group_by="ticker",
+            auto_adjust=True,
+            threads=True,
+            progress=False,
+        )
+        if df is None or df.empty:
+            return results
 
-        close = hist["Close"].dropna()
-        if close.empty:
-            return {"price": 0.0, "change_pct": 0.0, "rsi": 50.0, "sma20": 0.0, "sma50": 0.0}
+        for sym in symbols:
+            try:
+                if len(symbols) == 1:
+                    sub = df
+                else:
+                    if sym not in df.columns.get_level_values(0):
+                        continue
+                    sub = df[sym]
 
-        last_price = float(close.iloc[-1])
-        prev_price = float(close.iloc[-2]) if len(close) > 1 else last_price
-        change_pct = ((last_price - prev_price) / prev_price * 100) if prev_price else 0.0
+                if sub is None or sub.empty or "Close" not in sub:
+                    continue
 
-        sma20 = float(close.rolling(20).mean().iloc[-1]) if len(close) >= 20 else float(close.mean())
-        sma50 = float(close.rolling(50).mean().iloc[-1]) if len(close) >= 50 else float(close.mean())
-        rsi = calculate_rsi(close, 14)
+                close = sub["Close"].dropna()
+                if close.empty:
+                    continue
 
-        return {
-            "price": round(last_price, 2),
-            "change_pct": round(change_pct, 2),
-            "rsi": rsi,
-            "sma20": round(sma20, 2),
-            "sma50": round(sma50, 2),
-        }
+                last_price = float(close.iloc[-1])
+                prev_price = float(close.iloc[-2]) if len(close) > 1 else last_price
+                change_pct = ((last_price - prev_price) / prev_price * 100) if prev_price else 0.0
+                sma20 = float(close.rolling(20).mean().iloc[-1]) if len(close) >= 20 else float(close.mean())
+                sma50 = float(close.rolling(50).mean().iloc[-1]) if len(close) >= 50 else float(close.mean())
+                rsi = calculate_rsi(close, 14)
+
+                results[sym] = {
+                    "price": round(last_price, 2),
+                    "change_pct": round(change_pct, 2),
+                    "rsi": rsi,
+                    "sma20": round(sma20, 2),
+                    "sma50": round(sma50, 2),
+                }
+            except Exception as inner_err:
+                print(f"Batch parse warning for {sym}: {inner_err}")
     except Exception as e:
-        print(f"Error fetching {symbol}: {e}")
-        return {"price": 0.0, "change_pct": 0.0, "rsi": 50.0, "sma20": 0.0, "sma50": 0.0}
+        print(f"Batch download warning: {e}")
+
+    return results
 
 
 def fetch_egx_news() -> list[dict]:
@@ -393,11 +239,13 @@ def match_news_for_stock(stock: dict, articles: list[dict]) -> tuple[int, str, s
 
 
 def main():
+    symbols = [s["symbol"] for s in STOCKS]
+    technicals_map = fetch_batch_technicals(symbols)
     articles = fetch_egx_news()
-    stocks_output = []
 
+    stocks_output = []
     for s in STOCKS:
-        tech = fetch_stock_technical(s["symbol"])
+        tech = technicals_map.get(s["symbol"], {"price": 0.0, "change_pct": 0.0, "rsi": 50.0, "sma20": 0.0, "sma50": 0.0})
         news_score, latest_news, news_source = match_news_for_stock(s, articles)
         stocks_output.append({
             "symbol": s["symbol"],
