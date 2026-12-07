@@ -11,9 +11,9 @@ import yfinance as yf
 
 STOCKS = [
     # البنوك والخدمات المالية والتكنولوجيا المالية
-    {"symbol": "COMI.CA", "name": "البنك التجاري الدولي (CIB)", "sector": "البنوك", "keywords": ["التجاري الدولي", "CIB", "COMI", "البنك التجاري"]},
+    {"symbol": "COMI.CA", "name": "البنك التجاري الدولي (CIB)", "sector": "البنوك", "keywords": ["البنك التجاري الدولي", "التجاري الدولي", "CIB", "COMI"]},
     {"symbol": "HRHO.CA", "name": "إي إف جي القابضة (EFG)", "sector": "خدمات مالية", "keywords": ["إي إف جي", "هيرميس", "HRHO", "EFG"]},
-    {"symbol": "FWRY.CA", "name": "فوري للمدفوعات الرقمية", "sector": "التكنولوجيا المالية", "keywords": ["فوري", "FWRY", "المدفوعات الرقمية"]},
+    {"symbol": "FWRY.CA", "name": "فوري للمدفوعات الرقمية", "sector": "التكنولوجيا المالية", "keywords": ["فوري", "FWRY"]},
     {"symbol": "CIEB.CA", "name": "كريدي أجريكول مصر", "sector": "البنوك", "keywords": ["كريدي أجريكول", "CIEB", "Credit Agricole"]},
     {"symbol": "HDBK.CA", "name": "بنك التعمير والإسكان", "sector": "البنوك", "keywords": ["التعمير والإسكان", "HDBK"]},
     {"symbol": "EXPA.CA", "name": "البنك المصري لتنمية الصادرات", "sector": "البنوك", "keywords": ["تنمية الصادرات", "EBank", "EXPA"]},
@@ -23,61 +23,59 @@ STOCKS = [
     {"symbol": "EFIH.CA", "name": "إي فاينانس للاستثمارات الرقمية", "sector": "التكنولوجيا المالية", "keywords": ["إي فاينانس", "e-finance", "EFIH"]},
     {"symbol": "BTFH.CA", "name": "بلتون القابضة", "sector": "خدمات مالية", "keywords": ["بلتون", "Beltone", "BTFH"]},
     {"symbol": "OFH.CA", "name": "أوراسكوم المالية القابضة", "sector": "خدمات مالية", "keywords": ["أوراسكوم المالية", "OFH"]},
-    {"symbol": "RACC.CA", "name": "الراية القابضة للاستثمارات المالية", "sector": "خدمات مالية", "keywords": ["الراية القابضة", "RACC"]},
+    {"symbol": "RACC.CA", "name": "الراية القابضة للاستثمارات المالية", "sector": "خدمات مالية", "keywords": ["الراية القابضة", "الراية", "RACC"]},
     {"symbol": "QNBA.CA", "name": "بنك قطر الوطني الأهلي (QNB)", "sector": "البنوك", "keywords": ["قطر الوطني", "QNB", "QNBA"]},
     {"symbol": "SAUD.CA", "name": "البنك السعودي المصري للاستثمار", "sector": "البنوك", "keywords": ["السعودي المصري", "SAUD"]},
     {"symbol": "NBKE.CA", "name": "بنك الكويت الوطني - مصر", "sector": "البنوك", "keywords": ["الكويت الوطني", "NBK", "NBKE"]},
 
     # العقارات والمقاولات والسياحة
-    {"symbol": "TMGH.CA", "name": "مجموعة طلعت مصطفى القابضة", "sector": "العقارات", "keywords": ["طلعت مصطفى", "TMGH", "مدينتي", "الرحاب", "نور"]},
+    {"symbol": "TMGH.CA", "name": "مجموعة طلعت مصطفى القابضة", "sector": "العقارات", "keywords": ["طلعت مصطفى", "TMGH"]},
     {"symbol": "PHDC.CA", "name": "بالم هيلز للتعمير", "sector": "العقارات", "keywords": ["بالم هيلز", "Palm Hills", "PHDC"]},
-    {"symbol": "OCDI.CA", "name": "أوراسكوم للتنمية مصر", "sector": "العقارات والسياحة", "keywords": ["أوراسكوم للتنمية", "الجونة", "OCDI"]},
-    {"symbol": "EMFD.CA", "name": "إعمار مصر للتنمية", "sector": "العقارات", "keywords": ["إعمار مصر", "Emaar Misr", "EMFD", "مراسي"]},
+    {"symbol": "OCDI.CA", "name": "أوراسكوم للتنمية مصر", "sector": "العقارات والسياحة", "keywords": ["أوراسكوم للتنمية", "OCDI"]},
+    {"symbol": "EMFD.CA", "name": "إعمار مصر للتنمية", "sector": "العقارات", "keywords": ["إعمار مصر", "Emaar Misr", "EMFD"]},
     {"symbol": "ORHD.CA", "name": "أوراسكوم القابضة للتنمية", "sector": "العقارات والسياحة", "keywords": ["أوراسكوم القابضة", "ORHD"]},
-    {"symbol": "HELI.CA", "name": "مصر الجديدة للإسكان والتعمير", "sector": "العقارات", "keywords": ["مصر الجديدة للإسكان", "HELI", "هليوبوليس"]},
+    {"symbol": "HELI.CA", "name": "مصر الجديدة للإسكان والتعمير", "sector": "العقارات", "keywords": ["مصر الجديدة للإسكان", "HELI"]},
     {"symbol": "MNHD.CA", "name": "مدينة مصر للإسكان والتعمير", "sector": "العقارات", "keywords": ["مدينة مصر", "مدينة نصر للإسكان", "MNHD"]},
     {"symbol": "ORAS.CA", "name": "أوراسكوم كونستراكشون", "sector": "المقاولات والهندسة", "keywords": ["أوراسكوم كونستراكشون", "Orascom Construction", "ORAS"]},
     {"symbol": "EGTS.CA", "name": "المصرية للمنتجعات السياحية", "sector": "السياحة", "keywords": ["المنتجعات السياحية", "EGTS"]},
     {"symbol": "ELSH.CA", "name": "الشمس للإسكان والتعمير", "sector": "العقارات", "keywords": ["الشمس للإسكان", "ELSH"]},
-    {"symbol": "MASR.CA", "name": "مدينة مصر / الإسكان", "sector": "العقارات", "keywords": ["الإسكان والتعمير", "MASR"]},
     {"symbol": "ZMID.CA", "name": "زهراء المعادي للاستثمار والتعمير", "sector": "العقارات", "keywords": ["زهراء المعادي", "ZMID"]},
 
     # الأسمدة والبتروكيماويات والكيماويات والطاقة
-    {"symbol": "ABUK.CA", "name": "أبو قير للأسمدة والصناعات الكيماوية", "sector": "الأسمدة والكيماويات", "keywords": ["أبو قير للأسمدة", "ABUK"]},
+    {"symbol": "ABUK.CA", "name": "أبو قير للأسمدة والصناعات الكيماوية", "sector": "الأسمدة والكيماويات", "keywords": ["أبو قير للأسمدة", "أبو قير", "ABUK"]},
     {"symbol": "MFPC.CA", "name": "مصر لإنتاج الأسمدة (موبكو)", "sector": "الأسمدة والكيماويات", "keywords": ["موبكو", "MOPCO", "MFPC"]},
     {"symbol": "SKPC.CA", "name": "سيدي كرير للبتروكيماويات (سيدبك)", "sector": "البتروكيماويات", "keywords": ["سيدي كرير", "سيدبك", "SIDPEC", "SKPC"]},
     {"symbol": "EGCH.CA", "name": "كيما (الصناعات الكيماوية المصرية)", "sector": "الكيماويات", "keywords": ["كيما", "KIMA", "EGCH"]},
-    {"symbol": "AMOC.CA", "name": "الإسكندرية للزيوت المعدنية (أموك)", "sector": "الطاقة والزيوت", "keywords": ["أموك", "AMOC", "الزيوت المعدنية"]},
+    {"symbol": "AMOC.CA", "name": "الإسكندرية للزيوت المعدنية (أموك)", "sector": "الطاقة والزيوت", "keywords": ["أموك", "AMOC"]},
     {"symbol": "EKHO.CA", "name": "القابضة المصرية الكويتية (بالجنيه)", "sector": "متنوعة وطاقة", "keywords": ["المصرية الكويتية", "EKHO"]},
     {"symbol": "EKHOA.CA", "name": "القابضة المصرية الكويتية (بالدولار)", "sector": "متنوعة وطاقة", "keywords": ["المصرية الكويتية", "EKHOA"]},
     {"symbol": "MICH.CA", "name": "مصر للصناعات الكيماوية", "sector": "الكيماويات", "keywords": ["مصر للصناعات الكيماوية", "MICH"]},
 
     # الاتصالات والكهرباء والحديد والسيارات والصناعة
-    {"symbol": "ETEL.CA", "name": "المصرية للاتصالات (WE)", "sector": "الاتصالات", "keywords": ["المصرية للاتصالات", "WE", "ETEL", "وي"]},
-    {"symbol": "SWDY.CA", "name": "السويدي إليكتريك", "sector": "الكابلات والهندسة", "keywords": ["السويدي", "Elsewedy", "SWDY", "الكابلات"]},
+    {"symbol": "ETEL.CA", "name": "المصرية للاتصالات (WE)", "sector": "الاتصالات", "keywords": ["المصرية للاتصالات", "ETEL"]},
+    {"symbol": "SWDY.CA", "name": "السويدي إليكتريك", "sector": "الكابلات والهندسة", "keywords": ["السويدي إليكتريك", "السويدي", "Elsewedy", "SWDY"]},
     {"symbol": "AUTO.CA", "name": "جي بي أوتو (غبور)", "sector": "السيارات والتمويل", "keywords": ["جي بي أوتو", "غبور", "GB Auto", "AUTO"]},
     {"symbol": "ESRS.CA", "name": "حديد عز", "sector": "الحديد والصلب", "keywords": ["حديد عز", "Ezz Steel", "ESRS"]},
-    {"symbol": "IRAX.CA", "name": "إيركايروس / الأسمنت والمواد الصناعية", "sector": "مواد البناء", "keywords": ["إيركايروس", "الأسمنت", "IRAX"]},
+    {"symbol": "IRAX.CA", "name": "إيركايروس", "sector": "مواد البناء", "keywords": ["إيركايروس", "IRAX"]},
     {"symbol": "MTIE.CA", "name": "إم إم جروب للصناعة والتجارة العالمية", "sector": "التجارة والتوزيع", "keywords": ["إم إم جروب", "MM Group", "MTIE"]},
-    {"symbol": "ACGC.CA", "name": "العربية لحليج الأقطان", "sector": "الغزل والنسيج", "keywords": ["حليج الأقطان", "ACGC"]},
+    {"symbol": "ACGC.CA", "name": "العربية لحليج الأقطان", "sector": "الغزل والنسيج", "keywords": ["العربية لحليج الأقطان", "حليج الأقطان", "ACGC"]},
     {"symbol": "KABO.CA", "name": "النصر للملابس والمنسوجات (كابو)", "sector": "الغزل والنسيج", "keywords": ["كابو", "KABO"]},
 
     # الأغذية والمشروبات والاستهلاك
-    {"symbol": "EAST.CA", "name": "إيسترن كومباني", "sector": "الأغذية والدخان", "keywords": ["إيسترن كومباني", "EAST", "الدخان"]},
+    {"symbol": "EAST.CA", "name": "إيسترن كومباني", "sector": "الأغذية والدخان", "keywords": ["إيسترن كومباني", "EAST"]},
     {"symbol": "JUFO.CA", "name": "جهينة للصناعات الغذائية", "sector": "الأغذية والمشروبات", "keywords": ["جهينة", "Juhayna", "JUFO"]},
     {"symbol": "EFID.CA", "name": "إيديتا للصناعات الغذائية", "sector": "الأغذية والمشروبات", "keywords": ["إيديتا", "Edita", "EFID"]},
     {"symbol": "DOMT.CA", "name": "الصناعات الغذائية العربية (دومتي)", "sector": "الأغذية والمشروبات", "keywords": ["دومتي", "Domty", "DOMT"]},
-    {"symbol": "OLFI.CA", "name": "العبور للصناعات الغذائية", "sector": "الأغذية والمشروبات", "keywords": ["العبور للأغذية", "OLFI"]},
+    {"symbol": "OLFI.CA", "name": "العبور للصناعات الغذائية", "sector": "الأغذية والمشروبات", "keywords": ["العبور للصناعات الغذائية", "OLFI"]},
     {"symbol": "POUL.CA", "name": "القاهرة للدواجن", "sector": "الأغذية والدواجن", "keywords": ["القاهرة للدواجن", "POUL"]},
     {"symbol": "ISMQ.CA", "name": "الإسماعيلية مصر للدواجن", "sector": "الأغذية والدواجن", "keywords": ["الإسماعيلية للدواجن", "ISMQ"]},
     {"symbol": "SUGR.CA", "name": "الدلتا للسكر", "sector": "الأغذية والزراعة", "keywords": ["الدلتا للسكر", "SUGR"]},
 
     # الصحة والأدوية والتعليم والخدمات
     {"symbol": "ISPH.CA", "name": "ابن سينا فارما", "sector": "الأدوية والتوزيع", "keywords": ["ابن سينا فارما", "Ibnsina", "ISPH"]},
-    {"symbol": "CLHO.CA", "name": "مستشفى كليوباترا", "sector": "الرعاية الصحية", "keywords": ["مستشفى كليوباترا", "Cleopatra Hospital", "CLHO"]},
+    {"symbol": "CLHO.CA", "name": "مستشفى كليوباترا", "sector": "الرعاية الصحية", "keywords": ["مستشفى كليوباترا", "كليوباترا", "Cleopatra Hospital", "CLHO"]},
     {"symbol": "RMDA.CA", "name": "العاشر من رمضان للصناعات الدوائية (راميدا)", "sector": "الأدوية", "keywords": ["راميدا", "Rameda", "RMDA"]},
-    {"symbol": "PHAR.CA", "name": "إي آي بي إيكو / الأدوية المصرية", "sector": "الأدوية", "keywords": ["الأدوية", "PHAR"]},
-    {"symbol": "CIRA.CA", "name": "القاهرة للاستثمار والتنمية العقارية (CIRA)", "sector": "التعليم والخدمات", "keywords": ["CIRA", "القاهرة للاستثمار", "التعليم"]},
+    {"symbol": "CIRA.CA", "name": "القاهرة للاستثمار والتنمية العقارية (CIRA)", "sector": "التعليم والخدمات", "keywords": ["CIRA", "القاهرة للاستثمار"]},
 ]
 
 POSITIVE_WORDS = [
@@ -95,7 +93,6 @@ def is_junk_headline(title: str) -> bool:
     t = (title or "").strip()
     if not t:
         return True
-    # Drop headlines starting with "مباشر | " or similar empty/stub prefixes
     if re.match(r"^(مباشر\s*\|)\s*$", t) or re.match(r"^مباشر\s*\|\s*[^ا-يa-zA-Z0-9]*$", t):
         return True
     if t.startswith("مباشر |"):
@@ -235,12 +232,16 @@ def score_headline(text: str) -> int:
 
 
 def headline_mentions_stock(stock: dict, title: str) -> bool:
-    t_lower = title.lower()
-    raw_code = stock["symbol"].replace(".CA", "").lower()
-    terms = [k.lower() for k in stock.get("keywords", [])]
+    t_lower = (title or "").lower()
+    if not t_lower:
+        return False
+
+    raw_code = stock["symbol"].replace(".CA", "").strip().lower()
     if raw_code and re.search(rf"(?<![a-z0-9]){re.escape(raw_code)}(?![a-z0-9])", t_lower):
         return True
-    return any(term in t_lower for term in terms if term)
+
+    stock_terms = [k.strip().lower() for k in stock.get("keywords", []) if k and len(k.strip()) >= 2]
+    return any(term in t_lower for term in stock_terms)
 
 
 def match_news_for_stock(stock: dict, articles: list[dict]) -> tuple[int, str, str]:
@@ -249,7 +250,7 @@ def match_news_for_stock(stock: dict, articles: list[dict]) -> tuple[int, str, s
     source_name = ""
 
     for art in articles:
-        title = art["title"]
+        title = (art.get("title") or "").strip()
         if is_junk_headline(title):
             continue
         if headline_mentions_stock(stock, title):
