@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 12:58",
+  "updated_at": "2026-12-08 14:04",
   "market": "EGX",
   "stocks": [
     {
@@ -27,8 +27,8 @@
       "sma20": 25.84,
       "sma50": 24.99,
       "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "latest_news": "أول شراكة بين صندوق مصر السيادي و\"هيرميس\" تتجه إلى البورصة.. ما التفاصيل؟",
+      "news_source": "العربية"
     },
     {
       "symbol": "FWRY.CA",
@@ -295,20 +295,6 @@
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
-    },
-    {
-      "symbol": "ELSH.CA",
-      "name": "الشمس للإسكان والتعمير",
-      "sector": "العقارات",
-      "price": 10.73,
-      "change_pct": -1.2,
-      "price_time": "2026-12-07 00:00",
-      "rsi": 47.79,
-      "sma20": 10.9,
-      "sma50": 10.8,
-      "news_score": 2,
-      "latest_news": "مباشر | عمومية \"الشمس للإسكان\" تقر توزيعات نقدية وأسهم مجانية",
-      "news_source": "Mubasher"
     },
     {
       "symbol": "ZMID.CA",
