@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 14:04",
+  "updated_at": "2026-12-08 14:55",
   "market": "EGX",
   "stocks": [
     {
@@ -171,20 +171,6 @@
       "news_source": ""
     },
     {
-      "symbol": "SAUD.CA",
-      "name": "البنك السعودي المصري للاستثمار",
-      "sector": "البنوك",
-      "price": 22.57,
-      "change_pct": 2.59,
-      "price_time": "2026-12-07 00:00",
-      "rsi": 53.56,
-      "sma20": 22.45,
-      "sma50": 21.88,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
-    },
-    {
       "symbol": "TMGH.CA",
       "name": "مجموعة طلعت مصطفى القابضة",
       "sector": "العقارات",
@@ -292,6 +278,20 @@
       "rsi": 49.54,
       "sma20": 12.98,
       "sma50": 13.64,
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
+    },
+    {
+      "symbol": "ELSH.CA",
+      "name": "الشمس للإسكان والتعمير",
+      "sector": "العقارات",
+      "price": 10.73,
+      "change_pct": -1.2,
+      "price_time": "2026-12-07 00:00",
+      "rsi": 47.79,
+      "sma20": 10.9,
+      "sma50": 10.8,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
