@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 11:02",
+  "updated_at": "2026-12-08 12:58",
   "market": "EGX",
   "stocks": [
     {
@@ -26,6 +26,20 @@
       "rsi": 65.15,
       "sma20": 25.84,
       "sma50": 24.99,
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
+    },
+    {
+      "symbol": "FWRY.CA",
+      "name": "فوري للمدفوعات الرقمية",
+      "sector": "التكنولوجيا المالية",
+      "price": 18.5,
+      "change_pct": -0.64,
+      "price_time": "2026-12-07 00:00",
+      "rsi": 58.98,
+      "sma20": 17.64,
+      "sma50": 17.82,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
