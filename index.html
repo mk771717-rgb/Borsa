@@ -107,14 +107,14 @@
             <label for="budgetInput" class="text-sm sm:text-base font-extrabold text-white">
               💰 إجمالي الميزانية (جنيه مصري)
             </label>
-            <span class="text-[11px] text-emerald-300 font-bold">توزيع على أفضل 6 إلى 8 أسهم بفروق حقيقية</span>
+            <span class="text-[11px] text-emerald-300 font-bold">حد أدنى 1 ج.م • توزيع حسب الميزانية والسعر</span>
           </div>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <input
               id="budgetInput"
               type="number"
-              min="500"
-              step="100"
+              min="1"
+              step="1"
               value="25000"
               class="flex-1 glass-sub focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 rounded-2xl px-4 py-3 text-base font-extrabold text-white outline-none tabular-nums transition"
             />
@@ -248,7 +248,6 @@
       return s;
     }
 
-    // Rejects stub/empty titles like "مباشر | اي فاينانس" that lack an actual news statement
     function isCleanValidNews(stock) {
       const title = (stock.latest_news || "").trim();
       if (!title) return false;
@@ -419,7 +418,8 @@
     }
 
     function renderAutoPlan() {
-      const budget = Math.max(500, Number(document.getElementById("budgetInput").value || 0));
+      const rawBudget = Number(document.getElementById("budgetInput").value);
+      const budget = Number.isFinite(rawBudget) && rawBudget > 0 ? rawBudget : 1;
       const newsWeight = Number(document.getElementById("newsWeightRange").value || 20);
       document.getElementById("newsWeightLabel").textContent =
         newsWeight === 0 ? "فني (0%)" : `مدمج (${newsWeight}%)`;
@@ -434,18 +434,28 @@
         .filter(s => s.priceNum > 0)
         .sort((a, b) => b.eval.combined - a.eval.combined);
 
-      const pool = ranked.length >= 6 ? ranked : fallbackPool;
-      const targetCount = Math.min(8, Math.max(6, pool.length));
-      const selected = pool.slice(0, Math.min(pool.length, targetCount));
+      const basePool = ranked.length ? ranked : fallbackPool;
+
+      let maxSlots = 8;
+      if (budget < 10) maxSlots = 1;
+      else if (budget < 300) maxSlots = 2;
+      else if (budget < 1000) maxSlots = 4;
+      else if (budget < 4000) maxSlots = 6;
+
+      const affordablePool = basePool.filter(item => item.priceNum <= budget);
+      const activePool = affordablePool.length ? affordablePool : basePool;
+
+      const desiredCount = Math.min(activePool.length, maxSlots);
+      const selected = activePool.slice(0, desiredCount);
 
       const weights = selected.map((item, idx) => {
-        const rankFactor = Math.pow(0.78, idx);
-        const scoreBoost = Math.max(0.1, item.eval.combined + 0.65);
+        const rankFactor = Math.pow(0.76, idx);
+        const scoreBoost = Math.max(0.15, item.eval.combined + 0.65);
         return rankFactor * scoreBoost;
       });
       const weightSum = weights.reduce((a, b) => a + b, 0) || 1;
 
-      const cashReserveRatio = budget >= 15000 ? 0.10 : 0.05;
+      const cashReserveRatio = budget >= 15000 ? 0.10 : (budget >= 500 ? 0.05 : 0);
       const investableBudget = budget * (1 - cashReserveRatio);
 
       let allocatedSum = 0;
@@ -457,7 +467,10 @@
         }
         allocatedSum += amount;
         const estShares = item.priceNum > 0 ? Math.floor(amount / item.priceNum) : 0;
-        return { ...item, amount, estShares, pct: ((amount / budget) * 100).toFixed(1) };
+        const shareHint = estShares > 0
+          ? `الأسهم المقدرة بهذا المبلغ: ~${estShares} سهم`
+          : `يلزم ~${Math.ceil(item.priceNum)} ج.م لشراء سهم واحد`;
+        return { ...item, amount, estShares, shareHint, pct: budget > 0 ? ((amount / budget) * 100).toFixed(1) : "0.0" };
       });
 
       const cashReserve = Math.max(0, Math.round(budget - allocatedSum));
@@ -476,8 +489,8 @@
           <div class="text-base sm:text-lg font-black text-sky-300 mt-0.5 tabular-nums">${cashReserve.toLocaleString("ar-EG")} ج.م</div>
         </div>
         <div class="glass-sub rounded-2xl p-3.5">
-          <div class="text-slate-400">نظام التوزيع</div>
-          <div class="text-sm font-extrabold text-amber-300 mt-1">أوزان متدرجة بفروق</div>
+          <div class="text-slate-400">إجمالي الميزانية</div>
+          <div class="text-sm font-extrabold text-amber-300 mt-1 tabular-nums">${Math.round(budget).toLocaleString("ar-EG")} ج.م</div>
         </div>
       `;
 
@@ -494,10 +507,11 @@
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <div class="font-extrabold text-sm sm:text-base text-white">${item.name}</div>
-                    <div class="text-[11px] text-slate-400 tabular-nums">${item.symbol} • ${item.priceNum.toFixed(2)} ج.م ${itemTime ? `• 🕒 ${itemTime}` : ""}</div>
-                    <div class="text-[11px] text-emerald-300 font-bold tabular-nums mt-0.5">تقديري: ~${item.estShares} سهم</div>
+                    <div class="text-[11px] text-slate-400 tabular-nums">${item.symbol} • سعر السهم: <strong class="text-white">${item.priceNum.toFixed(2)} ج.م</strong> ${itemTime ? `• 🕒 ${itemTime}` : ""}</div>
+                    <div class="text-[11px] ${item.estShares > 0 ? "text-emerald-300" : "text-amber-300"} font-bold tabular-nums mt-0.5">${item.shareHint}</div>
                   </div>
                   <div class="text-left">
+                    <div class="text-[10px] text-slate-400 font-bold">مخصص للشراء</div>
                     <div class="text-sm sm:text-base font-black text-emerald-300 tabular-nums">${item.amount.toLocaleString("ar-EG")} ج.م</div>
                     <div class="text-[11px] text-slate-400 tabular-nums">${item.pct}% من الميزانية</div>
                   </div>
@@ -694,7 +708,7 @@
 
     document.getElementById("recalcBtn").addEventListener("click", () => {
       renderAutoPlan();
-      showToast("تم تحديث التشكيلة على أفضل 6 إلى 8 أسهم");
+      showToast("تم تحديث التشكيلة حسب الميزانية");
     });
 
     document.getElementById("budgetInput").addEventListener("input", renderAutoPlan);
