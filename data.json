@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 14:55",
+  "updated_at": "2026-12-08 16:19",
   "market": "EGX",
   "stocks": [
     {
@@ -13,7 +13,7 @@
       "sma20": 126.91,
       "sma50": 125.47,
       "news_score": 0,
-      "latest_news": "في بنك القاهرة وجهينة وCIB.. أضخم صفقات الداخليين والكبار في البورصة",
+      "latest_news": "\"بنوك مصر بتوزع دهب\".. 25 مليار جنيه كاش لمساهمي CIB والتعمير والإسكان",
       "news_source": "اليوم السابع"
     },
     {
@@ -171,6 +171,20 @@
       "news_source": ""
     },
     {
+      "symbol": "SAUD.CA",
+      "name": "البنك السعودي المصري للاستثمار",
+      "sector": "البنوك",
+      "price": 22.57,
+      "change_pct": 2.59,
+      "price_time": "2026-12-07 00:00",
+      "rsi": 53.56,
+      "sma20": 22.45,
+      "sma50": 21.88,
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
+    },
+    {
       "symbol": "TMGH.CA",
       "name": "مجموعة طلعت مصطفى القابضة",
       "sector": "العقارات",
@@ -264,9 +278,9 @@
       "rsi": 50.0,
       "sma20": 71.05,
       "sma50": 71.05,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "news_score": 1,
+      "latest_news": "\"أوراسكوم كونستراكشون\" تبدأ توزيع أسهم الاندماج مع \"OCI\"",
+      "news_source": "جريدة البورصة"
     },
     {
       "symbol": "EGTS.CA",
@@ -489,8 +503,8 @@
       "sma20": 22.83,
       "sma50": 23.52,
       "news_score": 0,
-      "latest_news": "في بنك القاهرة وجهينة وCIB.. أضخم صفقات الداخليين والكبار في البورصة",
-      "news_source": "اليوم السابع"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "EFID.CA",
