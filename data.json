@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 11:53",
+  "updated_at": "2026-12-09 13:40",
   "market": "EGX",
   "stocks": [
     {
@@ -237,8 +237,8 @@
       "sma20": 12.56,
       "sma50": 12.34,
       "news_score": 1,
-      "latest_news": "مباشر | أرباح \"إعمار مصر\" تتراجع 64% في 2025 بضغط من المصروفات التمويلية",
-      "news_source": "Mubasher"
+      "latest_news": "أرباح إعمار مصر تقفز 42% إلى 5.5 مليار جنيه خلال 6 أشهر",
+      "news_source": "Masrawy"
     },
     {
       "symbol": "ORHD.CA",
@@ -376,9 +376,9 @@
       "rsi": 39.52,
       "sma20": 10.3,
       "sma50": 11.15,
-      "news_score": 2,
-      "latest_news": "البورصة تعلن نهاية حق وموعد توزيع كوبون مصر لصناعة الكيماويات",
-      "news_source": "Mubasher"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "AMOC.CA",
