@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 13:40",
+  "updated_at": "2026-12-09 15:29",
   "market": "EGX",
   "stocks": [
     {
@@ -124,9 +124,9 @@
       "rsi": 44.02,
       "sma20": 24.56,
       "sma50": 23.78,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "news_score": 2,
+      "latest_news": "إي فاينانس المصرية تتقدم لقيد زيادة رأس المال إلى 1.806 مليار جنيه عبر مبادلة الأسهم",
+      "news_source": "CNBC عربية"
     },
     {
       "symbol": "BTFH.CA",
@@ -335,8 +335,8 @@
       "sma20": 73.67,
       "sma50": 81.23,
       "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "latest_news": "أبو قير للاسمدة و الصناعات الكيماوية (ابوقير للاسمدة) - معلومات مباشر",
+      "news_source": "مباشر"
     },
     {
       "symbol": "MFPC.CA",
@@ -376,9 +376,9 @@
       "rsi": 39.52,
       "sma20": 10.3,
       "sma50": 11.15,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "news_score": 2,
+      "latest_news": "أبو قير للاسمدة و الصناعات الكيماوية (ابوقير للاسمدة) - معلومات مباشر",
+      "news_source": "مباشر"
     },
     {
       "symbol": "AMOC.CA",
