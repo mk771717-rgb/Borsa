@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 13:16",
+  "updated_at": "2026-12-13 15:13",
   "market": "EGX",
   "stocks": [
     {
@@ -124,9 +124,9 @@
       "rsi": 48.6,
       "sma20": 24.48,
       "sma50": 23.85,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "news_score": 1,
+      "latest_news": "البورصة تقيد 146.08 مليون سهم زيادة لرأسمال «إي فاينانس» إلى 1.806 مليار جنيه",
+      "news_source": "أموال الغد"
     },
     {
       "symbol": "BTFH.CA",
@@ -180,20 +180,6 @@
       "rsi": 60.75,
       "sma20": 22.67,
       "sma50": 21.97,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
-    },
-    {
-      "symbol": "TMGH.CA",
-      "name": "مجموعة طلعت مصطفى القابضة",
-      "sector": "العقارات",
-      "price": 87.65,
-      "change_pct": -0.74,
-      "price_time": "2026-12-10 00:00",
-      "rsi": 56.41,
-      "sma20": 84.05,
-      "sma50": 84.12,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
@@ -376,7 +362,7 @@
       "rsi": 37.4,
       "sma20": 10.19,
       "sma50": 11.0,
-      "news_score": 2,
+      "news_score": 0,
       "latest_news": "أبو قير للاسمدة و الصناعات الكيماوية (ابوقير للاسمدة) - معلومات مباشر",
       "news_source": "مباشر"
     },
@@ -391,8 +377,8 @@
       "sma20": 12.27,
       "sma50": 13.01,
       "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "latest_news": "الاسكندرية للزيوت المعدنية (أموك) - معلومات مباشر",
+      "news_source": "مباشر"
     },
     {
       "symbol": "MICH.CA",
