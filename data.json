@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 14:39",
+  "updated_at": "2026-12-14 16:54",
   "market": "EGX",
   "stocks": [
     {
@@ -418,9 +418,9 @@
       "rsi": 48.32,
       "sma20": 136.29,
       "sma50": 135.61,
-      "news_score": 1,
-      "latest_news": "أرباح المصرية للاتصالات تقفز 123% إلى 22.6 مليار جنيه في 2025",
-      "news_source": "العربية"
+      "news_score": 0,
+      "latest_news": "أرباح المصرية للاتصالات المجمعة تتراجع 23% في الربع الأول.. والمستقلة تقفز 51%",
+      "news_source": "مباشر"
     },
     {
       "symbol": "SWDY.CA",
@@ -544,20 +544,6 @@
       "rsi": 38.05,
       "sma20": 20.12,
       "sma50": 20.12,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
-    },
-    {
-      "symbol": "POUL.CA",
-      "name": "القاهرة للدواجن",
-      "sector": "الأغذية والدواجن",
-      "price": 6.53,
-      "change_pct": -1.21,
-      "price_time": "2026-12-13 00:00",
-      "rsi": 19.86,
-      "sma20": 7.04,
-      "sma50": 8.73,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
