@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 13:40",
+  "updated_at": "2026-12-15 15:32",
   "market": "EGX",
   "stocks": [
     {
@@ -138,6 +138,20 @@
       "rsi": 34.02,
       "sma20": 2.19,
       "sma50": 2.38,
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
+    },
+    {
+      "symbol": "OFH.CA",
+      "name": "أوراسكوم المالية القابضة",
+      "sector": "خدمات مالية",
+      "price": 0.66,
+      "change_pct": -7.79,
+      "price_time": "2026-12-14 00:00",
+      "rsi": 34.24,
+      "sma20": 0.72,
+      "sma50": 0.75,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
@@ -405,8 +419,8 @@
       "sma20": 135.94,
       "sma50": 135.56,
       "news_score": 0,
-      "latest_news": "أرباح المصرية للاتصالات المجمعة تتراجع 23% في الربع الأول.. والمستقلة تقفز 51%",
-      "news_source": "مباشر"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "SWDY.CA",
@@ -418,20 +432,6 @@
       "rsi": 32.29,
       "sma20": 116.06,
       "sma50": 114.39,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
-    },
-    {
-      "symbol": "MTIE.CA",
-      "name": "إم إم جروب للصناعة والتجارة العالمية",
-      "sector": "التجارة والتوزيع",
-      "price": 6.63,
-      "change_pct": -3.49,
-      "price_time": "2026-12-14 00:00",
-      "rsi": 45.93,
-      "sma20": 6.63,
-      "sma50": 7.03,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
