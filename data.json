@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 11:57",
+  "updated_at": "2026-12-15 13:40",
   "market": "EGX",
   "stocks": [
     {
@@ -138,20 +138,6 @@
       "rsi": 34.02,
       "sma20": 2.19,
       "sma50": 2.38,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
-    },
-    {
-      "symbol": "OFH.CA",
-      "name": "أوراسكوم المالية القابضة",
-      "sector": "خدمات مالية",
-      "price": 0.66,
-      "change_pct": -7.79,
-      "price_time": "2026-12-14 00:00",
-      "rsi": 34.24,
-      "sma20": 0.72,
-      "sma50": 0.75,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
