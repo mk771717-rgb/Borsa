@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 14:44",
+  "updated_at": "2026-12-17 15:53",
   "market": "EGX",
   "stocks": [
     {
@@ -13,8 +13,8 @@
       "sma20": 125.43,
       "sma50": 125.1,
       "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "latest_news": "البورصة تربح 37 مليار جنيه والمؤشر الرئيسى يصعد بدعم أسهم CIB وWE",
+      "news_source": "اليوم السابع"
     },
     {
       "symbol": "HRHO.CA",
@@ -433,8 +433,8 @@
       "sma20": 114.99,
       "sma50": 113.94,
       "news_score": 0,
-      "latest_news": "رجال الأعمال بيبيعوا ولا بيشتروا؟.. 22 صفقة للكبار والسويدي إليكتريك تتصدر بـ 53 مليون سهم",
-      "news_source": "اليوم السابع"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "MTIE.CA",
