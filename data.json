@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 12:40",
+  "updated_at": "2026-12-17 13:34",
   "market": "EGX",
   "stocks": [
     {
@@ -335,8 +335,8 @@
       "sma20": 71.09,
       "sma50": 78.89,
       "news_score": 0,
-      "latest_news": "سعر سهم أبو قير للاسمدة و الصناعات الكيماوية (ابوقير للاسمدة) - معلومات مباشر",
-      "news_source": "مباشر"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "MFPC.CA",
@@ -377,8 +377,8 @@
       "sma20": 9.95,
       "sma50": 10.68,
       "news_score": 0,
-      "latest_news": "سعر سهم أبو قير للاسمدة و الصناعات الكيماوية (ابوقير للاسمدة) - معلومات مباشر",
-      "news_source": "مباشر"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "AMOC.CA",
@@ -432,7 +432,7 @@
       "rsi": 37.4,
       "sma20": 114.99,
       "sma50": 113.94,
-      "news_score": 1,
+      "news_score": 0,
       "latest_news": "رجال الأعمال بيبيعوا ولا بيشتروا؟.. 22 صفقة للكبار والسويدي إليكتريك تتصدر بـ 53 مليون سهم",
       "news_source": "اليوم السابع"
     },
@@ -502,6 +502,20 @@
       "rsi": 27.42,
       "sma20": 21.82,
       "sma50": 22.96,
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
+    },
+    {
+      "symbol": "EFID.CA",
+      "name": "إيديتا للصناعات الغذائية",
+      "sector": "الأغذية والمشروبات",
+      "price": 20.9,
+      "change_pct": -2.29,
+      "price_time": "2026-12-16 00:00",
+      "rsi": 39.68,
+      "sma20": 21.08,
+      "sma50": 19.69,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
