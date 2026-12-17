@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 13:34",
+  "updated_at": "2026-12-17 14:44",
   "market": "EGX",
   "stocks": [
     {
@@ -335,8 +335,8 @@
       "sma20": 71.09,
       "sma50": 78.89,
       "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "latest_news": "سعر سهم أبو قير للاسمدة و الصناعات الكيماوية (ابوقير للاسمدة) - معلومات مباشر",
+      "news_source": "مباشر"
     },
     {
       "symbol": "MFPC.CA",
@@ -377,8 +377,8 @@
       "sma20": 9.95,
       "sma50": 10.68,
       "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "latest_news": "سعر سهم أبو قير للاسمدة و الصناعات الكيماوية (ابوقير للاسمدة) - معلومات مباشر",
+      "news_source": "مباشر"
     },
     {
       "symbol": "AMOC.CA",
