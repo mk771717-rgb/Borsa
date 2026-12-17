@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 11:44",
+  "updated_at": "2026-12-17 12:40",
   "market": "EGX",
   "stocks": [
     {
@@ -27,8 +27,8 @@
       "sma20": 26.13,
       "sma50": 25.16,
       "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "latest_news": "أول شراكة بين صندوق مصر السيادي و\"هيرميس\" تتجه إلى البورصة.. ما التفاصيل؟",
+      "news_source": "العربية"
     },
     {
       "symbol": "FWRY.CA",
@@ -236,9 +236,9 @@
       "rsi": 39.26,
       "sma20": 12.43,
       "sma50": 12.27,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "news_score": 1,
+      "latest_news": "أرباح إعمار مصر تقفز 42% إلى 5.5 مليار جنيه خلال 6 أشهر",
+      "news_source": "Masrawy"
     },
     {
       "symbol": "ORHD.CA",
@@ -335,8 +335,8 @@
       "sma20": 71.09,
       "sma50": 78.89,
       "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "latest_news": "سعر سهم أبو قير للاسمدة و الصناعات الكيماوية (ابوقير للاسمدة) - معلومات مباشر",
+      "news_source": "مباشر"
     },
     {
       "symbol": "MFPC.CA",
@@ -377,8 +377,8 @@
       "sma20": 9.95,
       "sma50": 10.68,
       "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "latest_news": "سعر سهم أبو قير للاسمدة و الصناعات الكيماوية (ابوقير للاسمدة) - معلومات مباشر",
+      "news_source": "مباشر"
     },
     {
       "symbol": "AMOC.CA",
@@ -502,20 +502,6 @@
       "rsi": 27.42,
       "sma20": 21.82,
       "sma50": 22.96,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
-    },
-    {
-      "symbol": "EFID.CA",
-      "name": "إيديتا للصناعات الغذائية",
-      "sector": "الأغذية والمشروبات",
-      "price": 20.9,
-      "change_pct": -2.29,
-      "price_time": "2026-12-16 00:00",
-      "rsi": 39.68,
-      "sma20": 21.08,
-      "sma50": 19.69,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
