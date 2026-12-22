@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 14:51",
+  "updated_at": "2026-12-22 15:57",
   "market": "EGX",
   "stocks": [
     {
@@ -236,9 +236,9 @@
       "rsi": 42.43,
       "sma20": 12.41,
       "sma50": 12.24,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "news_score": 1,
+      "latest_news": "أرباح إعمار مصر تقفز 42% إلى 5.5 مليار جنيه خلال 6 أشهر",
+      "news_source": "Masrawy"
     },
     {
       "symbol": "ORHD.CA",
@@ -432,6 +432,20 @@
       "rsi": 41.42,
       "sma20": 114.26,
       "sma50": 113.68,
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
+    },
+    {
+      "symbol": "MTIE.CA",
+      "name": "إم إم جروب للصناعة والتجارة العالمية",
+      "sector": "التجارة والتوزيع",
+      "price": 6.45,
+      "change_pct": -0.15,
+      "price_time": "2026-12-21 00:00",
+      "rsi": 42.8,
+      "sma20": 6.64,
+      "sma50": 6.88,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
