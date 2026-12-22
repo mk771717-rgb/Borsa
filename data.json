@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 13:40",
+  "updated_at": "2026-12-22 14:51",
   "market": "EGX",
   "stocks": [
     {
@@ -335,8 +335,8 @@
       "sma20": 70.23,
       "sma50": 77.76,
       "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "latest_news": "سعر سهم أبو قير للاسمدة و الصناعات الكيماوية (ابوقير للاسمدة) - معلومات مباشر",
+      "news_source": "مباشر"
     },
     {
       "symbol": "MFPC.CA",
@@ -377,8 +377,8 @@
       "sma20": 9.85,
       "sma50": 10.44,
       "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
+      "latest_news": "سعر سهم أبو قير للاسمدة و الصناعات الكيماوية (ابوقير للاسمدة) - معلومات مباشر",
+      "news_source": "مباشر"
     },
     {
       "symbol": "AMOC.CA",
@@ -432,20 +432,6 @@
       "rsi": 41.42,
       "sma20": 114.26,
       "sma50": 113.68,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
-    },
-    {
-      "symbol": "MTIE.CA",
-      "name": "إم إم جروب للصناعة والتجارة العالمية",
-      "sector": "التجارة والتوزيع",
-      "price": 6.45,
-      "change_pct": -0.15,
-      "price_time": "2026-12-21 00:00",
-      "rsi": 42.8,
-      "sma20": 6.64,
-      "sma50": 6.88,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
