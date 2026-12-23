@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 13:40",
+  "updated_at": "2026-12-23 14:51",
   "market": "EGX",
   "stocks": [
     {
@@ -209,8 +209,8 @@
       "sma20": 11.18,
       "sma50": 11.61,
       "news_score": 0,
-      "latest_news": "بالم هيلز تعدم 17مليون سهم من أسهمها.. وتخفض رأسمالها 33.8 مليون جنيه",
-      "news_source": "اليوم السابع"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "OCDI.CA",
