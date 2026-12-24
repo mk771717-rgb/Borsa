@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 14:50",
+  "updated_at": "2026-12-24 15:56",
   "market": "EGX",
   "stocks": [
     {
@@ -12,7 +12,7 @@
       "rsi": 62.75,
       "sma20": 125.68,
       "sma50": 125.5,
-      "news_score": 0,
+      "news_score": -2,
       "latest_news": "أسهم CIB تهاجر للخارج.. إصدار شهادات إيداع مقابل 5.3 مليون سهم",
       "news_source": "اليوم السابع"
     },
@@ -26,9 +26,9 @@
       "rsi": 47.88,
       "sma20": 25.92,
       "sma50": 25.07,
-      "news_score": 1,
-      "latest_news": "«هيرميس»: البورصة المصرية تستعد لفرص صعود قوية في 2027 وتحدد القطاعات الأكثر جاذبية",
-      "news_source": "بوابة التكنولوجيا المالية"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "FWRY.CA",
@@ -69,8 +69,8 @@
       "sma20": 98.21,
       "sma50": 99.7,
       "news_score": 0,
-      "latest_news": "\"بنوك مصر بتوزع دهب\".. 25 مليار جنيه كاش لمساهمي CIB والتعمير والإسكان",
-      "news_source": "اليوم السابع"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "EXPA.CA",
@@ -474,20 +474,6 @@
       "rsi": 64.94,
       "sma20": 7.47,
       "sma50": 7.25,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
-    },
-    {
-      "symbol": "EAST.CA",
-      "name": "إيسترن كومباني",
-      "sector": "الأغذية والدخان",
-      "price": 33.12,
-      "change_pct": -1.22,
-      "price_time": "2026-12-23 00:00",
-      "rsi": 46.45,
-      "sma20": 33.63,
-      "sma50": 32.62,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
