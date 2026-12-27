@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 11:35",
+  "updated_at": "2026-12-27 12:30",
   "market": "EGX",
   "stocks": [
     {
@@ -13,8 +13,8 @@
       "sma20": 125.85,
       "sma50": 125.62,
       "news_score": 0,
-      "latest_news": "سهم بـ29 قرشًا يتصدر البورصة ويتفوق على CIB بتداولات 1.7 مليار جنيه",
-      "news_source": "اليوم السابع"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "HRHO.CA",
@@ -69,8 +69,8 @@
       "sma20": 98.05,
       "sma50": 99.58,
       "news_score": 0,
-      "latest_news": "\"بنوك مصر بتوزع دهب\".. 25 مليار جنيه كاش لمساهمي CIB والتعمير والإسكان",
-      "news_source": "اليوم السابع"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "EXPA.CA",
@@ -124,9 +124,9 @@
       "rsi": 49.3,
       "sma20": 23.94,
       "sma50": 23.81,
-      "news_score": 2,
-      "latest_news": "إي فاينانس تدعو لجمعية عمومية لمناقشة زيادة رأس المال عبر أسهم مجانية",
-      "news_source": "جريدة المال"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "BTFH.CA",
@@ -236,9 +236,9 @@
       "rsi": 40.13,
       "sma20": 12.38,
       "sma50": 12.23,
-      "news_score": 1,
-      "latest_news": "أرباح إعمار مصر تقفز 42% إلى 5.5 مليار جنيه خلال 6 أشهر",
-      "news_source": "Masrawy"
+      "news_score": 0,
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "ORHD.CA",
@@ -349,8 +349,8 @@
       "sma20": 36.84,
       "sma50": 39.44,
       "news_score": 0,
-      "latest_news": "سعر سهم مصر لإنتاج الأسمدة ش م م (موبكو) - معلومات مباشر",
-      "news_source": "مباشر"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "SKPC.CA",
@@ -377,8 +377,8 @@
       "sma20": 9.81,
       "sma50": 10.27,
       "news_score": 0,
-      "latest_news": "سعر سهم مصر لصناعة الكيماويات - معلومات مباشر",
-      "news_source": "مباشر"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "AMOC.CA",
