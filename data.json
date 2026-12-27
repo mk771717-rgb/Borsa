@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 14:44",
+  "updated_at": "2026-12-27 15:43",
   "market": "EGX",
   "stocks": [
     {
@@ -12,9 +12,9 @@
       "rsi": 54.67,
       "sma20": 125.85,
       "sma50": 125.62,
-      "news_score": 0,
-      "latest_news": "سعر سهم البنك التجاري الدولي - مصر ( سي أي بي) - معلومات مباشر",
-      "news_source": "مباشر"
+      "news_score": -1,
+      "latest_news": "CIB يقود هبوط مؤشر الكبار وأسهم الأفراد تربح في ختام جلسة الأحد",
+      "news_source": "اليوم السابع"
     },
     {
       "symbol": "HRHO.CA",
@@ -69,8 +69,8 @@
       "sma20": 98.05,
       "sma50": 99.58,
       "news_score": 0,
-      "latest_news": "\"بنوك مصر بتوزع دهب\".. 25 مليار جنيه كاش لمساهمي CIB والتعمير والإسكان",
-      "news_source": "اليوم السابع"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "EXPA.CA",
@@ -124,9 +124,9 @@
       "rsi": 49.3,
       "sma20": 23.94,
       "sma50": 23.81,
-      "news_score": 2,
-      "latest_news": "إي فاينانس تدعو لجمعية عمومية لمناقشة زيادة رأس المال عبر أسهم مجانية",
-      "news_source": "جريدة المال"
+      "news_score": 0,
+      "latest_news": "سعر سهم اي فاينانس للاستثمارات المالية والرقمية - معلومات مباشر",
+      "news_source": "مباشر"
     },
     {
       "symbol": "BTFH.CA",
@@ -264,20 +264,6 @@
       "rsi": 49.12,
       "sma20": 6.31,
       "sma50": 6.5,
-      "news_score": 0,
-      "latest_news": "",
-      "news_source": ""
-    },
-    {
-      "symbol": "ORAS.CA",
-      "name": "أوراسكوم كونستراكشون",
-      "sector": "المقاولات والهندسة",
-      "price": 71.05,
-      "change_pct": 0.0,
-      "price_time": "2026-12-24 00:00",
-      "rsi": 50.0,
-      "sma20": 71.05,
-      "sma50": 71.05,
       "news_score": 0,
       "latest_news": "",
       "news_source": ""
