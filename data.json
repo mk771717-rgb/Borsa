@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 10:57",
+  "updated_at": "2026-12-28 21:57",
   "market": "EGX",
   "stocks": [
     {
@@ -13,8 +13,8 @@
       "sma20": 125.98,
       "sma50": 125.67,
       "news_score": 0,
-      "latest_news": "أسهم CIB تهاجر للخارج.. إصدار شهادات إيداع مقابل 5.3 مليون سهم",
-      "news_source": "اليوم السابع"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "HRHO.CA",
@@ -517,8 +517,8 @@
       "sma20": 21.44,
       "sma50": 20.11,
       "news_score": 0,
-      "latest_news": "إيديتا تقرر إعدام 11 مليون سهم خزينة وتخفض رأسمالها إلى 416.7 مليون جنيه",
-      "news_source": "جريدة المال"
+      "latest_news": "",
+      "news_source": ""
     },
     {
       "symbol": "DOMT.CA",
